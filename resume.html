@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Résumé | Ana Wright</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --deep-navy: #0a1628;
+      --navy:      #1a3255;
+      --sapphire:  #1e5f9e;
+      --mid-blue:  #2e7dc4;
+      --light-blue:#4a9fd4;
+      --aquamarine:#7ec8e3;
+      --silver:    #b8c0cc;
+      --near-white:#f0f6fc;
+    }
+    body { font-family:'Lato',sans-serif; background-color:var(--deep-navy); color:var(--near-white); }
+    h1,h2,h3,h4,h5 { font-family:'Playfair Display',serif; }
+
+    /* NAVBAR */
+    .navbar { background-color:rgba(10,22,40,0.96)!important; border-bottom:1px solid rgba(74,159,212,0.25); backdrop-filter:blur(10px); padding:.9rem 0; }
+    .navbar-brand { font-family:'Playfair Display',serif; font-size:1.35rem; color:var(--aquamarine)!important; letter-spacing:.04em; }
+    .navbar-brand em { color:var(--silver); font-style:italic; }
+    .nav-link { color:var(--silver)!important; font-size:.82rem; letter-spacing:.1em; text-transform:uppercase; padding:.5rem 1rem!important; transition:color .25s; }
+    .nav-link:hover,.nav-link.active { color:var(--aquamarine)!important; }
+    .navbar-toggler { border-color:rgba(74,159,212,.4); }
+    .navbar-toggler-icon { background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(126,200,227,0.8)' stroke-linecap='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+
+    /* PAGE HEADER */
+    .page-header {
+      padding:9rem 0 4.5rem;
+      background:
+        radial-gradient(ellipse 280px 180px at 80% 40%, rgba(74,159,212,.38) 0%, transparent 70%),
+        radial-gradient(ellipse 200px 140px at 15% 70%, rgba(126,200,227,.3) 0%, transparent 70%),
+        linear-gradient(135deg, #050d1a 0%, #0a1628 40%, #1a3255 80%, #0a1628 100%);
+      border-bottom:1px solid rgba(74,159,212,.2);
+    }
+    .page-header-title { font-size:clamp(2.2rem,5vw,3.5rem); color:#fff; margin-bottom:.5rem; }
+    .page-header-sub  { color:var(--aquamarine); font-size:.82rem; letter-spacing:.22em; text-transform:uppercase; }
+    .hdr-divider { width:60px; height:2px; background:linear-gradient(90deg,var(--sapphire),var(--aquamarine)); margin:1.2rem 0; }
+
+    /* LAYOUT */
+    .resume-main { padding:4.5rem 0 6rem; background:var(--deep-navy); }
+
+    /* CARDS */
+    .res-card {
+      background:rgba(26,50,85,.45);
+      border:1px solid rgba(74,159,212,.2);
+      border-radius:4px; padding:2rem;
+      margin-bottom:1.4rem; transition:border-color .25s;
+    }
+    .res-card:hover { border-color:rgba(74,159,212,.45); }
+
+    /* SECTION HEADERS */
+    .res-sec-title {
+      font-family:'Playfair Display',serif; font-size:1.3rem; color:#fff;
+      margin-bottom:.25rem; display:flex; align-items:center; gap:.65rem;
+    }
+    .res-sec-title i { color:var(--aquamarine); font-size:1.05rem; }
+    .res-rule { width:100%; height:1px; background:rgba(74,159,212,.18); margin:.9rem 0 1.6rem; }
+
+    /* NAME BLOCK */
+    .name-block { text-align:center; padding:2.2rem 2rem; }
+    .res-name  { font-family:'Playfair Display',serif; font-size:2.6rem; color:#fff; margin-bottom:.2rem; }
+    .res-title { color:var(--aquamarine); font-size:.8rem; letter-spacing:.24em; text-transform:uppercase; margin-bottom:1rem; }
+    .res-school{ color:var(--silver); font-size:.92rem; margin-bottom:0; }
+
+    /* ENTRIES */
+    .entry { margin-bottom:1.6rem; }
+    .entry:last-child { margin-bottom:0; }
+    .entry-header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:.25rem; margin-bottom:.2rem; }
+    .entry-org   { font-family:'Playfair Display',serif; color:#fff; font-size:1.05rem; margin:0; font-weight:600; }
+    .entry-role  { color:var(--light-blue); font-size:.88rem; font-style:italic; margin-bottom:.12rem; }
+    .entry-loc   { color:var(--silver); font-size:.8rem; margin-bottom:.5rem; }
+    .entry-date  { color:var(--aquamarine); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; flex-shrink:0; }
+    .entry-list  {
+      list-style:none; padding:0; margin:.3rem 0 0;
+    }
+    .entry-list li {
+      color:var(--silver); font-size:.88rem; line-height:1.7;
+      padding:.18rem 0 .18rem 1.1rem; position:relative;
+    }
+    .entry-list li::before {
+      content:'◆'; position:absolute; left:0;
+      color:var(--mid-blue); font-size:.5rem; top:.55rem;
+    }
+
+    /* SKILLS SIDEBAR */
+    .side-card {
+      background:rgba(26,50,85,.45);
+      border:1px solid rgba(74,159,212,.2);
+      border-radius:4px; padding:1.5rem;
+      margin-bottom:1.2rem;
+    }
+    .side-title { font-family:'Playfair Display',serif; color:#fff; font-size:1.1rem; margin-bottom:.4rem; display:flex; align-items:center; gap:.55rem; }
+    .side-title i { color:var(--aquamarine); }
+    .skill-tag {
+      display:inline-block;
+      background:rgba(30,95,158,.28); border:1px solid rgba(74,159,212,.3);
+      color:var(--near-white); font-size:.8rem;
+      padding:.28rem .72rem; border-radius:2px; margin:.2rem .2rem .2rem 0;
+    }
+    .skill-group-lbl { color:var(--aquamarine); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; margin:.9rem 0 .45rem; }
+    .skill-group-lbl:first-child { margin-top:0; }
+
+    /* HONOR ITEMS */
+    .honor-item { color:var(--silver); font-size:.87rem; line-height:1.65; padding:.4rem 0; border-bottom:1px solid rgba(74,159,212,.1); }
+    .honor-item:last-child { border-bottom:none; }
+    .honor-item strong { color:var(--near-white); display:block; }
+
+    /* PROFICIENCY BARS */
+    .bar-row { margin-bottom:.85rem; }
+    .bar-row:last-child { margin-bottom:0; }
+    .bar-lbl { display:flex; justify-content:space-between; margin-bottom:.3rem; }
+    .bar-lbl span:first-child { color:var(--silver); font-size:.84rem; }
+    .bar-lbl span:last-child  { color:var(--aquamarine); font-size:.75rem; }
+    .bar-bg   { width:100%; height:5px; background:rgba(74,159,212,.15); border-radius:3px; }
+    .bar-fill { height:5px; border-radius:3px; background:linear-gradient(90deg,var(--sapphire),var(--aquamarine)); }
+
+    /* INTEREST TAGS */
+    .interest-tag {
+      display:inline-block;
+      background:rgba(10,22,40,.6); border:1px solid rgba(74,159,212,.2);
+      color:var(--silver); font-size:.8rem;
+      padding:.28rem .72rem; border-radius:2px; margin:.2rem .2rem .2rem 0;
+    }
+
+    /* PRINT BUTTON */
+    .btn-gem {
+      background:linear-gradient(135deg,var(--sapphire),var(--mid-blue));
+      border:1px solid var(--light-blue); color:#fff;
+      padding:.65rem 1.5rem; font-size:.8rem; letter-spacing:.12em;
+      text-transform:uppercase; border-radius:2px; transition:all .3s;
+      text-decoration:none; display:inline-block; cursor:pointer;
+      font-family:'Lato',sans-serif;
+    }
+    .btn-gem:hover { background:linear-gradient(135deg,var(--mid-blue),var(--light-blue)); color:#fff; box-shadow:0 0 18px rgba(74,159,212,.5); transform:translateY(-1px); }
+
+    /* FOOTER */
+    footer { background:#050d1a; border-top:1px solid rgba(74,159,212,.18); padding:3rem 0 2rem; }
+    .footer-brand { font-family:'Playfair Display',serif; color:var(--aquamarine); font-size:1.25rem; margin-bottom:.4rem; }
+    .footer-text  { color:rgba(184,192,204,.7); font-size:.84rem; margin-bottom:.25rem; }
+    .social-icon  { color:var(--silver); font-size:1.25rem; margin:0 .45rem; transition:color .25s; text-decoration:none; }
+    .social-icon:hover { color:var(--aquamarine); }
+    .ftr-link { color:rgba(184,192,204,.7); text-decoration:none; font-size:.84rem; display:block; padding:.2rem 0; transition:color .25s; }
+    .ftr-link:hover { color:var(--aquamarine); }
+    .ftr-head { color:var(--silver); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; margin-bottom:.9rem; }
+    .footer-bottom { border-top:1px solid rgba(74,159,212,.1); margin-top:2rem; padding-top:1.4rem; }
+    .back-to-top { display:inline-flex; align-items:center; gap:.4rem; color:var(--aquamarine); text-decoration:none; font-size:.78rem; letter-spacing:.15em; text-transform:uppercase; padding:.45rem .9rem; border:1px solid rgba(126,200,227,.3); border-radius:2px; transition:all .25s; }
+    .back-to-top:hover { color:var(--aquamarine); background:rgba(126,200,227,.08); }
+
+    @media print {
+      .navbar, footer, .btn-gem, .page-header { display:none!important; }
+      body { background:#fff!important; color:#111!important; }
+      .res-card,.side-card { background:#fff!important; border:1px solid #ddd!important; }
+      .res-name,.entry-org,.res-sec-title { color:#111!important; }
+      .entry-role { color:#1e5f9e!important; }
+      .entry-list li,.honor-item { color:#333!important; }
+      .entry-date { color:#555!important; }
+      .skill-tag { background:#eef!important; border-color:#99b!important; color:#222!important; }
+    }
+    @media(max-width:768px) { .resume-main { padding:3rem 0 4rem; } }
+  </style>
+</head>
+<body id="top">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <svg width="20" height="20" viewBox="0 0 40 40" style="vertical-align:-3px;margin-right:8px">
+        <circle cx="20" cy="28" r="13" fill="none" stroke="#7ec8e3" stroke-width="4"/>
+        <polygon points="20,5 30,15 20,21 10,15" fill="#4a9fd4" opacity="0.9"/>
+        <polygon points="20,5 30,15 20,11" fill="#7ec8e3" opacity="0.65"/>
+      </svg>
+      Ana <em>Wright</em>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="resume.html">Résumé</a></li>
+        <li class="nav-item"><a class="nav-link" href="scratch.html">The Craft</a></li>
+        <li class="nav-item"><a class="nav-link" href="app.html">Ring App</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <div class="container d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div>
+      <p class="page-header-sub">Professional Profile</p>
+      <h1 class="page-header-title">Résumé</h1>
+      <div class="hdr-divider"></div>
+      <p style="color:var(--silver);max-width:480px;line-height:1.75;font-size:.95rem;">
+        Education, experience, and skills — a record of dedication to design, service, and leadership.
+      </p>
+    </div>
+    <button class="btn-gem mb-1" onclick="window.print()">
+      <i class="bi bi-printer me-2"></i>Print / Save PDF
+    </button>
+  </div>
+</header>
+
+<!-- RESUME BODY -->
+<div class="resume-main">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- ====================================================
+           LEFT: MAIN COLUMN
+           ==================================================== -->
+      <div class="col-lg-8">
+
+        <!-- NAME BLOCK -->
+        <div class="res-card name-block">
+          <p class="res-name">Ana Wright</p>
+          <p class="res-title">Pre-Marketing Major &nbsp;·&nbsp; Ring Designer &amp; Silversmith</p>
+          <p class="res-school">
+            <i class="bi bi-geo-alt me-1" style="color:var(--aquamarine)"></i>
+            Provo, UT &nbsp;|&nbsp;
+            <i class="bi bi-mortarboard me-1" style="color:var(--aquamarine)"></i>
+            Brigham Young University &nbsp;|&nbsp;
+            Expected Graduation: April 2029
+          </p>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="res-card">
+          <h2 class="res-sec-title"><i class="bi bi-mortarboard-fill"></i> Education</h2>
+          <div class="res-rule"></div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <div>
+                <p class="entry-org">Brigham Young University</p>
+                <p class="entry-role">Sophomore, Pre-Marketing Major</p>
+                <p class="entry-loc"><i class="bi bi-geo-alt me-1"></i>Provo, UT</p>
+              </div>
+              <span class="entry-date">Expected Apr 2029</span>
+            </div>
+            <ul class="entry-list">
+              <li>GPA: 3.37 / 4.00 &nbsp;|&nbsp; ACT: 31 / 36</li>
+              <li>Brigham Young Scholarship Recipient</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <div>
+                <p class="entry-org">Skyline High School</p>
+                <p class="entry-role">High School Diploma</p>
+                <p class="entry-loc"><i class="bi bi-geo-alt me-1"></i>Salt Lake City, UT</p>
+              </div>
+              <span class="entry-date">May 2022</span>
+            </div>
+            <ul class="entry-list">
+              <li>GPA: 4.00 / 4.00</li>
+              <li>Completed 29 AP credits — U.S. History, Biology, Calculus, Statistics</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- EXPERIENCE -->
+        <div class="res-card">
+          <h2 class="res-sec-title"><i class="bi bi-briefcase-fill"></i> Experience</h2>
+          <div class="res-rule"></div>
+
+          <!-- Gem Studio -->
+          <div class="entry">
+            <div class="entry-header">
+              <div>
+                <p class="entry-org">Gem Studio</p>
+                <p class="entry-role">Customer Service &amp; Silversmith</p>
+                <p class="entry-loc"><i class="bi bi-geo-alt me-1"></i>Provo, UT</p>
+              </div>
+              <span class="entry-date">Apr 2023 – Dec 2023</span>
+            </div>
+            <ul class="entry-list">
+              <li>Collaborated with customers to design and create personalized jewelry, actively listening to their ideas and translating them into finished products.</li>
+              <li>Delivered a 2–3 hour interactive experience that balanced creativity, instruction, and customer satisfaction.</li>
+              <li>Maintained a clean, welcoming environment that enhanced the overall guest experience.</li>
+            </ul>
+          </div>
+
+          <!-- Private Family -->
+          <div class="entry">
+            <div class="entry-header">
+              <div>
+                <p class="entry-org">Private Family</p>
+                <p class="entry-role">Nanny / Household Manager</p>
+                <p class="entry-loc"><i class="bi bi-geo-alt me-1"></i>Sugarhouse, UT</p>
+              </div>
+              <span class="entry-date">Nov 2018 – May 2022</span>
+            </div>
+            <ul class="entry-list">
+              <li>Provided consistent care for three young children, demonstrating patience, adaptability, and problem-solving in challenging situations.</li>
+              <li>Maintained household organization and daily routines with strong work ethic and attention to detail.</li>
+            </ul>
+          </div>
+
+          <!-- Roxberry -->
+          <div class="entry">
+            <div class="entry-header">
+              <div>
+                <p class="entry-org">Roxberry</p>
+                <p class="entry-role">Shift Lead &amp; Customer Service</p>
+                <p class="entry-loc"><i class="bi bi-geo-alt me-1"></i>Holladay, UT</p>
+              </div>
+              <span class="entry-date">Jan 2021 – Apr 2021</span>
+            </div>
+            <ul class="entry-list">
+              <li>Trained and supervised new employees on customer interaction, payment processes, and shift duties.</li>
+              <li>Fostered teamwork while ensuring high standards of service in a fast-paced environment.</li>
+            </ul>
+          </div>
+
+          <!-- The Park 5 -->
+          <div class="entry">
+            <div class="entry-header">
+              <div>
+                <p class="entry-org">The Park 5</p>
+                <p class="entry-role">Customer Experience Associate</p>
+                <p class="entry-loc"><i class="bi bi-geo-alt me-1"></i>Holladay, UT</p>
+              </div>
+              <span class="entry-date">2019 – Dec 2021</span>
+            </div>
+            <ul class="entry-list">
+              <li>Guided new employees in service excellence, order accuracy, and payment systems.</li>
+              <li>Built lasting customer relationships and used active listening to upsell products and encourage repeat business.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- LEADERSHIP & SERVICE -->
+        <div class="res-card">
+          <h2 class="res-sec-title"><i class="bi bi-people-fill"></i> Leadership &amp; Service</h2>
+          <div class="res-rule"></div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <div>
+                <p class="entry-org">The Church of Jesus Christ of Latter-day Saints</p>
+                <p class="entry-role">Volunteer Representative — Full-Time Missionary</p>
+                <p class="entry-loc"><i class="bi bi-geo-alt me-1"></i>Southwestern UK Area</p>
+              </div>
+              <span class="entry-date">Feb 2024 – Jul 2025</span>
+            </div>
+            <ul class="entry-list">
+              <li>Led outreach efforts and community service projects, strengthening communication and listening skills.</li>
+              <li>Trained and mentored 30+ missionaries as a zone leader, helping them set and achieve personal and team goals.</li>
+              <li>Delivered group trainings on effective communication, problem-solving, and organizational practices.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div><!-- /col-lg-8 -->
+
+      <!-- ====================================================
+           RIGHT: SIDEBAR
+           ==================================================== -->
+      <div class="col-lg-4">
+
+        <!-- SKILLS -->
+        <div class="side-card">
+          <h3 class="side-title"><i class="bi bi-tools"></i> Skills</h3>
+          <div class="res-rule" style="margin:.7rem 0 1rem;"></div>
+
+          <p class="skill-group-lbl">Core Skills</p>
+          <span class="skill-tag">Active Listening</span>
+          <span class="skill-tag">Customer Service</span>
+          <span class="skill-tag">Problem Solving</span>
+          <span class="skill-tag">Leadership</span>
+          <span class="skill-tag">Organization</span>
+          <span class="skill-tag">Work Ethic</span>
+
+          <p class="skill-group-lbl">Technical</p>
+          <span class="skill-tag">Microsoft Office</span>
+          <span class="skill-tag">Google Workspace</span>
+          <span class="skill-tag">Jewelry Design</span>
+          <span class="skill-tag">Silversmithing</span>
+        </div>
+
+        <!-- HONORS & AWARDS -->
+        <div class="side-card">
+          <h3 class="side-title"><i class="bi bi-award-fill"></i> Honors &amp; Awards</h3>
+          <div class="res-rule" style="margin:.7rem 0 1rem;"></div>
+          <div class="honor-item">
+            <strong>Brigham Young Scholarship</strong>
+            Brigham Young University · 2023–Present
+          </div>
+          <div class="honor-item">
+            <strong>4.0 GPA — High School</strong>
+            Skyline High School · Graduated May 2022
+          </div>
+          <div class="honor-item">
+            <strong>ACT Score: 31 / 36</strong>
+            Top 4% nationally
+          </div>
+          <div class="honor-item">
+            <strong>29 AP Credits Completed</strong>
+            U.S. History, Biology, Calculus, Statistics
+          </div>
+        </div>
+
+        <!-- PROFICIENCY BARS -->
+        <div class="side-card">
+          <h3 class="side-title"><i class="bi bi-bar-chart-fill"></i> Proficiency</h3>
+          <div class="res-rule" style="margin:.7rem 0 1.1rem;"></div>
+
+          <div class="bar-row">
+            <div class="bar-lbl"><span>Customer Service</span><span>Expert</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:96%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-lbl"><span>Silversmithing</span><span>Advanced</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-lbl"><span>Leadership &amp; Training</span><span>Advanced</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:88%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-lbl"><span>Microsoft Office</span><span>Proficient</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-lbl"><span>Google Workspace</span><span>Proficient</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:78%"></div></div>
+          </div>
+        </div>
+
+        <!-- INTERESTS -->
+        <div class="side-card">
+          <h3 class="side-title"><i class="bi bi-heart-fill"></i> Interests</h3>
+          <div class="res-rule" style="margin:.7rem 0 1rem;"></div>
+          <span class="interest-tag"><i class="bi bi-music-note me-1"></i>Guitar</span>
+          <span class="interest-tag"><i class="bi bi-trophy me-1"></i>Tennis</span>
+          <span class="interest-tag">⛷ Skiing</span>
+          <span class="interest-tag"><i class="bi bi-book me-1"></i>Reading</span>
+          <span class="interest-tag"><i class="bi bi-gem me-1"></i>Jewelry Design</span>
+        </div>
+
+        <!-- LANGUAGES -->
+        <div class="side-card">
+          <h3 class="side-title"><i class="bi bi-translate"></i> Languages</h3>
+          <div class="res-rule" style="margin:.7rem 0 1rem;"></div>
+          <div class="language-row" style="display:flex;justify-content:space-between;padding:.35rem 0;border-bottom:1px solid rgba(74,159,212,.1);">
+            <span style="color:var(--near-white);font-size:.88rem;">English</span>
+            <span style="color:var(--aquamarine);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;">Native</span>
+          </div>
+          <div class="language-row" style="display:flex;justify-content:space-between;padding:.35rem 0;">
+            <span style="color:var(--near-white);font-size:.88rem;">Additional language</span>
+            <span style="color:var(--aquamarine);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;">—</span>
+          </div>
+        </div>
+
+      </div><!-- /col-lg-4 -->
+    </div><!-- /row -->
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <p class="footer-brand">Ana Wright</p>
+        <p class="footer-text">Ring Designer &amp; Jewelry Artist</p>
+        <p class="footer-text">Crafting bespoke gemstone rings in silver and stone.</p>
+        <div class="mt-3">
+          <a href="#" class="social-icon" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="social-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+          <a href="#" class="social-icon" aria-label="GitHub"><i class="bi bi-github"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 offset-lg-1">
+        <p class="ftr-head">Navigation</p>
+        <a href="index.html" class="ftr-link">Home</a>
+        <a href="resume.html" class="ftr-link">Résumé</a>
+        <a href="scratch.html" class="ftr-link">The Craft</a>
+        <a href="app.html" class="ftr-link">Ring App</a>
+      </div>
+      <div class="col-lg-3">
+        <p class="ftr-head">Specialties</p>
+        <p class="footer-text">Solitaire Settings</p>
+        <p class="footer-text">Halo Designs</p>
+        <p class="footer-text">Three-Stone Rings</p>
+        <p class="footer-text">Custom Eternity Bands</p>
+      </div>
+      <div class="col-lg-2">
+        <p class="ftr-head">Stones</p>
+        <p class="footer-text">Blue Sapphire</p>
+        <p class="footer-text">Aquamarine</p>
+        <p class="footer-text">Blue Topaz</p>
+        <p class="footer-text">London Blue Topaz</p>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <p class="footer-text mb-0">&copy; 2025 Ana Wright. All rights reserved.</p>
+      <a href="#top" class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+        <i class="bi bi-arrow-up"></i> Back to Top
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ring Designs | Ana Wright</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --deep-navy: #0a1628;
+      --navy: #1a3255;
+      --sapphire: #1e5f9e;
+      --mid-blue: #2e7dc4;
+      --light-blue: #4a9fd4;
+      --aquamarine: #7ec8e3;
+      --silver: #b8c0cc;
+      --near-white: #f0f6fc;
+    }
+    body { font-family: 'Lato', sans-serif; background-color: var(--deep-navy); color: var(--near-white); }
+    h1,h2,h3,h4,h5 { font-family: 'Playfair Display', serif; }
+
+    /* NAVBAR */
+    .navbar {
+      background-color: rgba(10,22,40,0.96) !important;
+      border-bottom: 1px solid rgba(74,159,212,0.25);
+      backdrop-filter: blur(10px);
+      padding: 0.9rem 0;
+    }
+    .navbar-brand { font-family:'Playfair Display',serif; font-size:1.35rem; color:var(--aquamarine)!important; letter-spacing:0.04em; }
+    .navbar-brand em { color:var(--silver); font-style:italic; }
+    .nav-link { color:var(--silver)!important; font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase; padding:0.5rem 1rem!important; transition:color 0.25s; }
+    .nav-link:hover, .nav-link.active { color:var(--aquamarine)!important; }
+    .navbar-toggler { border-color:rgba(74,159,212,0.4); }
+    .navbar-toggler-icon { background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(126,200,227,0.8)' stroke-linecap='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+
+    /* PAGE HEADER */
+    .page-header {
+      padding: 9rem 0 5rem;
+      background:
+        radial-gradient(ellipse 300px 200px at 15% 60%, rgba(74,159,212,0.4) 0%, transparent 70%),
+        radial-gradient(ellipse 200px 150px at 80% 30%, rgba(126,200,227,0.35) 0%, transparent 70%),
+        linear-gradient(135deg, #050d1a 0%, #0a1628 40%, #1a3255 80%, #0a1628 100%);
+      border-bottom: 1px solid rgba(74,159,212,0.2);
+    }
+    .page-header-title { font-size: clamp(2.2rem, 5vw, 3.5rem); color: #fff; margin-bottom: 0.5rem; }
+    .page-header-sub { color: var(--aquamarine); font-size: 0.82rem; letter-spacing: 0.22em; text-transform: uppercase; }
+    .hdr-divider { width: 60px; height: 2px; background: linear-gradient(90deg, var(--sapphire), var(--aquamarine)); margin: 1.2rem 0; }
+
+    /* FILTER TABS */
+    .filter-bar { padding: 2.5rem 0 1rem; border-bottom: 1px solid rgba(74,159,212,0.12); }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid rgba(74,159,212,0.25);
+      color: var(--silver);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.45rem 1.1rem;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: rgba(30,95,158,0.3);
+      border-color: var(--light-blue);
+      color: var(--aquamarine);
+    }
+
+    /* SECTIONS */
+    .section-main { padding: 5rem 0; background: var(--deep-navy); }
+    .section-alt  { padding: 5rem 0; background: var(--navy); }
+    .sec-label { color: var(--aquamarine); font-size: 0.78rem; letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .sec-title { font-size: 2rem; color: #fff; margin-bottom: 0.4rem; }
+    .sec-divider      { width: 60px; height: 2px; background: linear-gradient(90deg, var(--sapphire), var(--aquamarine)); margin: 0 auto 3rem; }
+    .sec-divider-left { width: 60px; height: 2px; background: linear-gradient(90deg, var(--sapphire), var(--aquamarine)); margin: 0 0 1.5rem; }
+
+    /* RING CARDS */
+    .ring-card {
+      background: rgba(26,50,85,0.5);
+      border: 1px solid rgba(74,159,212,0.18); border-radius: 4px;
+      overflow: hidden; transition: all 0.3s; height: 100%;
+    }
+    .ring-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(74,159,212,0.6);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 20px rgba(74,159,212,0.15);
+    }
+    .ring-visual {
+      height: 240px;
+      background: linear-gradient(135deg, var(--navy), var(--deep-navy));
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .ring-visual::before {
+      content: ''; position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(74,159,212,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .ring-card-body { padding: 1.4rem; }
+    .ring-card-title { font-family:'Playfair Display',serif; color:#fff; font-size:1.18rem; margin-bottom:0.3rem; }
+    .ring-card-stone { color:var(--aquamarine); font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.7rem; }
+    .ring-card-desc  { color:var(--silver); font-size:0.88rem; line-height:1.6; margin-bottom:0.8rem; }
+    .ring-card-tag {
+      display: inline-block;
+      background: rgba(30,95,158,0.25); border: 1px solid rgba(74,159,212,0.3);
+      color: rgba(126,200,227,0.8); font-size: 0.68rem; letter-spacing: 0.1em;
+      padding: 0.2rem 0.6rem; border-radius: 2px; text-transform: uppercase; margin: 0.1rem;
+    }
+
+    /* FEATURED DETAIL */
+    .featured-detail {
+      border: 1px solid rgba(74,159,212,0.25); border-radius: 4px;
+      background: rgba(26,50,85,0.4); padding: 2.5rem;
+    }
+    .detail-label { color: var(--aquamarine); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.3rem; }
+    .detail-value { color: var(--near-white); font-size: 0.95rem; margin-bottom: 1rem; }
+    .process-step {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1rem; border-radius: 4px;
+      border: 1px solid rgba(74,159,212,0.15);
+      background: rgba(30,95,158,0.08); margin-bottom: 0.8rem;
+    }
+    .step-num {
+      width: 32px; height: 32px; flex-shrink: 0;
+      background: rgba(30,95,158,0.4); border: 1px solid rgba(74,159,212,0.4);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: var(--aquamarine); font-size: 0.8rem; font-family: 'Playfair Display',serif;
+    }
+    .step-text { color: var(--silver); font-size: 0.88rem; line-height: 1.6; }
+    .step-text strong { color: var(--near-white); }
+
+    /* BUTTONS */
+    .btn-gem {
+      background: linear-gradient(135deg, var(--sapphire), var(--mid-blue));
+      border: 1px solid var(--light-blue); color: #fff;
+      padding: 0.75rem 2rem; font-size: 0.82rem; letter-spacing: 0.15em;
+      text-transform: uppercase; border-radius: 2px; transition: all 0.3s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-gem:hover { background: linear-gradient(135deg,var(--mid-blue),var(--light-blue)); color:#fff; box-shadow:0 0 22px rgba(74,159,212,0.55); transform:translateY(-2px); }
+
+    /* FOOTER */
+    footer { background:#050d1a; border-top:1px solid rgba(74,159,212,0.18); padding:3rem 0 2rem; }
+    .footer-brand { font-family:'Playfair Display',serif; color:var(--aquamarine); font-size:1.25rem; margin-bottom:0.4rem; }
+    .footer-text  { color:rgba(184,192,204,0.7); font-size:0.84rem; margin-bottom:0.25rem; }
+    .social-icon  { color:var(--silver); font-size:1.25rem; margin:0 0.45rem; transition:color 0.25s; text-decoration:none; }
+    .social-icon:hover { color:var(--aquamarine); }
+    .ftr-link { color:rgba(184,192,204,0.7); text-decoration:none; font-size:0.84rem; display:block; padding:0.2rem 0; transition:color 0.25s; }
+    .ftr-link:hover { color:var(--aquamarine); }
+    .ftr-head { color:var(--silver); font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:0.9rem; }
+    .footer-bottom { border-top:1px solid rgba(74,159,212,0.1); margin-top:2rem; padding-top:1.4rem; }
+    .back-to-top {
+      display:inline-flex; align-items:center; gap:0.4rem;
+      color:var(--aquamarine); text-decoration:none;
+      font-size:0.78rem; letter-spacing:0.15em; text-transform:uppercase;
+      padding:0.45rem 0.9rem;
+      border:1px solid rgba(126,200,227,0.3); border-radius:2px; transition:all 0.25s;
+    }
+    .back-to-top:hover { color:var(--aquamarine); background:rgba(126,200,227,0.08); }
+    @media(max-width:768px) { .section-main,.section-alt { padding:3.5rem 0; } }
+  </style>
+</head>
+<body id="top">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <svg width="20" height="20" viewBox="0 0 40 40" style="vertical-align:-3px;margin-right:8px">
+        <circle cx="20" cy="28" r="13" fill="none" stroke="#7ec8e3" stroke-width="4"/>
+        <polygon points="20,5 30,15 20,21 10,15" fill="#4a9fd4" opacity="0.9"/>
+        <polygon points="20,5 30,15 20,11" fill="#7ec8e3" opacity="0.65"/>
+      </svg>
+      Ana <em>Wright</em>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="portfolio.html">Ring Designs</a></li>
+        <li class="nav-item"><a class="nav-link" href="resume.html">Résumé</a></li>
+        <li class="nav-item"><a class="nav-link" href="scratch.html">Scratch Page</a></li>
+        <li class="nav-item"><a class="nav-link" href="app.html">Ring App</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <div class="container">
+    <p class="page-header-sub">Portfolio</p>
+    <h1 class="page-header-title">Ring Designs</h1>
+    <div class="hdr-divider"></div>
+    <p style="color:var(--silver);max-width:520px;line-height:1.75;font-size:0.98rem;">
+      A curated collection of bespoke ring designs, each crafted around the unique character of its central gemstone. From classic solitaires to intricate halo settings — beauty refined.
+    </p>
+  </div>
+</header>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="container">
+    <div class="d-flex flex-wrap gap-2">
+      <button class="filter-btn active" onclick="filterCards(this,'all')">All Styles</button>
+      <button class="filter-btn" onclick="filterCards(this,'solitaire')">Solitaire</button>
+      <button class="filter-btn" onclick="filterCards(this,'halo')">Halo</button>
+      <button class="filter-btn" onclick="filterCards(this,'three-stone')">Three-Stone</button>
+      <button class="filter-btn" onclick="filterCards(this,'band')">Band</button>
+    </div>
+  </div>
+</div>
+
+<!-- GRID -->
+<section class="section-main">
+  <div class="container">
+    <div class="row g-4" id="ring-grid">
+
+      <!-- 1. Midnight Solitaire -->
+      <div class="col-md-6 col-lg-4 ring-item" data-cat="solitaire">
+        <div class="ring-card">
+          <div class="ring-visual">
+            <svg viewBox="0 0 200 200" width="160" height="160">
+              <defs>
+                <radialGradient id="p1s" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#a0d8f0"/><stop offset="45%" stop-color="#1e5f9e"/><stop offset="100%" stop-color="#0a1628"/>
+                </radialGradient>
+                <radialGradient id="p1m" cx="30%" cy="25%" r="70%">
+                  <stop offset="0%" stop-color="#e8f2fc"/><stop offset="55%" stop-color="#b8c0cc"/><stop offset="100%" stop-color="#5a6270"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="132" r="60" fill="none" stroke="url(#p1m)" stroke-width="16"/>
+              <rect x="76" y="38" width="48" height="56" rx="4" fill="url(#p1m)"/>
+              <rect x="73" y="35" width="9" height="18" rx="3" fill="url(#p1m)"/>
+              <rect x="118" y="35" width="9" height="18" rx="3" fill="url(#p1m)"/>
+              <rect x="73" y="73" width="9" height="18" rx="3" fill="url(#p1m)"/>
+              <rect x="118" y="73" width="9" height="18" rx="3" fill="url(#p1m)"/>
+              <circle cx="100" cy="60" r="28" fill="url(#p1s)"/>
+              <polygon points="100,32 128,50 100,66 72,50" fill="#7ec8e3" opacity="0.32"/>
+              <circle cx="88" cy="47" r="5" fill="white" opacity="0.55"/>
+              <circle cx="112" cy="40" r="3" fill="white" opacity="0.7"/>
+            </svg>
+          </div>
+          <div class="ring-card-body">
+            <h3 class="ring-card-title">Midnight Solitaire</h3>
+            <p class="ring-card-stone"><i class="bi bi-gem me-1"></i>Ceylon Sapphire · Sterling Silver</p>
+            <p class="ring-card-desc">A deep royal-blue Ceylon sapphire set in a timeless four-prong sterling silver mounting. Clean lines, maximum brilliance.</p>
+            <div><span class="ring-card-tag">Solitaire</span><span class="ring-card-tag">Round Cut</span><span class="ring-card-tag">Silver</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Sea Glass Halo -->
+      <div class="col-md-6 col-lg-4 ring-item" data-cat="halo">
+        <div class="ring-card">
+          <div class="ring-visual">
+            <svg viewBox="0 0 200 200" width="160" height="160">
+              <defs>
+                <radialGradient id="p2s" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#d8f5ff"/><stop offset="45%" stop-color="#7ec8e3"/><stop offset="100%" stop-color="#2e7dc4"/>
+                </radialGradient>
+                <radialGradient id="p2m" cx="30%" cy="25%" r="70%">
+                  <stop offset="0%" stop-color="#f0f0f8"/><stop offset="55%" stop-color="#c4c8d8"/><stop offset="100%" stop-color="#7080a0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="132" r="58" fill="none" stroke="url(#p2m)" stroke-width="16"/>
+              <rect x="79" y="40" width="42" height="52" rx="4" fill="url(#p2m)"/>
+              <circle cx="100" cy="60" r="36" fill="none" stroke="url(#p2m)" stroke-width="5"/>
+              <circle cx="100" cy="60" r="22" fill="url(#p2s)"/>
+              <circle cx="100" cy="24" r="4.5" fill="#c4c8d8" opacity="0.95"/>
+              <circle cx="122" cy="30" r="4" fill="#c4c8d8" opacity="0.95"/>
+              <circle cx="134" cy="52" r="4" fill="#c4c8d8" opacity="0.95"/>
+              <circle cx="122" cy="74" r="4" fill="#c4c8d8" opacity="0.95"/>
+              <circle cx="78" cy="74" r="4" fill="#c4c8d8" opacity="0.95"/>
+              <circle cx="66" cy="52" r="4" fill="#c4c8d8" opacity="0.95"/>
+              <circle cx="78" cy="30" r="4" fill="#c4c8d8" opacity="0.95"/>
+              <polygon points="100,38 120,52 100,66 80,52" fill="#c0eaf5" opacity="0.32"/>
+              <circle cx="91" cy="50" r="4.5" fill="white" opacity="0.5"/>
+            </svg>
+          </div>
+          <div class="ring-card-body">
+            <h3 class="ring-card-title">Sea Glass Halo</h3>
+            <p class="ring-card-stone"><i class="bi bi-gem me-1"></i>Aquamarine · Diamond Halo · Platinum</p>
+            <p class="ring-card-desc">An oval aquamarine surrounded by a pavé-set diamond halo in polished platinum. Evokes the clarity of tropical waters.</p>
+            <div><span class="ring-card-tag">Halo</span><span class="ring-card-tag">Oval Cut</span><span class="ring-card-tag">Platinum</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Indigo Trinity -->
+      <div class="col-md-6 col-lg-4 ring-item" data-cat="three-stone">
+        <div class="ring-card">
+          <div class="ring-visual">
+            <svg viewBox="0 0 200 200" width="160" height="160">
+              <defs>
+                <radialGradient id="p3c" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#8ac8e8"/><stop offset="45%" stop-color="#2e7dc4"/><stop offset="100%" stop-color="#0d2040"/>
+                </radialGradient>
+                <radialGradient id="p3s" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#d0e8f8"/><stop offset="55%" stop-color="#7ab8d8"/><stop offset="100%" stop-color="#2e7dc4"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="133" r="58" fill="none" stroke="url(#p1m)" stroke-width="15"/>
+              <rect x="78" y="42" width="44" height="52" rx="3" fill="url(#p1m)"/>
+              <rect x="48" y="53" width="30" height="38" rx="3" fill="url(#p1m)"/>
+              <rect x="122" y="53" width="30" height="38" rx="3" fill="url(#p1m)"/>
+              <ellipse cx="100" cy="61" rx="22" ry="25" fill="url(#p3c)"/>
+              <circle cx="63" cy="69" r="14" fill="url(#p3s)"/>
+              <circle cx="137" cy="69" r="14" fill="url(#p3s)"/>
+              <polygon points="100,36 120,50 100,64 80,50" fill="#8ac8e8" opacity="0.32"/>
+              <circle cx="90" cy="49" r="4" fill="white" opacity="0.5"/>
+            </svg>
+          </div>
+          <div class="ring-card-body">
+            <h3 class="ring-card-title">Indigo Trinity</h3>
+            <p class="ring-card-stone"><i class="bi bi-gem me-1"></i>Blue Topaz Trio · White Gold</p>
+            <p class="ring-card-desc">Past, present, and future told in three matched blue topaz stones. An oval center flanked by symmetrical round companions.</p>
+            <div><span class="ring-card-tag">Three-Stone</span><span class="ring-card-tag">Blue Topaz</span><span class="ring-card-tag">White Gold</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Glacier Solitaire -->
+      <div class="col-md-6 col-lg-4 ring-item" data-cat="solitaire">
+        <div class="ring-card">
+          <div class="ring-visual">
+            <svg viewBox="0 0 200 200" width="160" height="160">
+              <defs>
+                <radialGradient id="p4s" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#f0faff"/><stop offset="40%" stop-color="#b8e8f8"/><stop offset="100%" stop-color="#4a9fd4"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="132" r="60" fill="none" stroke="url(#p2m)" stroke-width="16"/>
+              <rect x="80" y="40" width="40" height="50" rx="3" fill="url(#p2m)"/>
+              <rect x="77" y="37" width="8" height="16" rx="2.5" fill="url(#p2m)"/>
+              <rect x="115" y="37" width="8" height="16" rx="2.5" fill="url(#p2m)"/>
+              <rect x="77" y="72" width="8" height="16" rx="2.5" fill="url(#p2m)"/>
+              <rect x="115" y="72" width="8" height="16" rx="2.5" fill="url(#p2m)"/>
+              <!-- Cushion cut stone -->
+              <rect x="74" y="36" width="52" height="52" rx="12" fill="url(#p4s)"/>
+              <polygon points="100,36 126,56 100,62 74,56" fill="rgba(255,255,255,0.25)"/>
+              <circle cx="86" cy="47" r="5" fill="white" opacity="0.6"/>
+              <circle cx="113" cy="41" r="3" fill="white" opacity="0.7"/>
+            </svg>
+          </div>
+          <div class="ring-card-body">
+            <h3 class="ring-card-title">Glacier Cushion</h3>
+            <p class="ring-card-stone"><i class="bi bi-gem me-1"></i>Aquamarine · Cushion Cut · Platinum</p>
+            <p class="ring-card-desc">A cushion-cut aquamarine captures the pale clarity of glacial ice. Set in a six-prong platinum mounting with a tapered shank.</p>
+            <div><span class="ring-card-tag">Solitaire</span><span class="ring-card-tag">Cushion Cut</span><span class="ring-card-tag">Platinum</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Sapphire Crown Halo -->
+      <div class="col-md-6 col-lg-4 ring-item" data-cat="halo">
+        <div class="ring-card">
+          <div class="ring-visual">
+            <svg viewBox="0 0 200 200" width="160" height="160">
+              <defs>
+                <radialGradient id="p5s" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#7ec8e3"/><stop offset="40%" stop-color="#1e5f9e"/><stop offset="100%" stop-color="#050d1a"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="132" r="58" fill="none" stroke="url(#p1m)" stroke-width="16"/>
+              <circle cx="100" cy="60" r="42" fill="none" stroke="url(#p1m)" stroke-width="5"/>
+              <!-- Double halo -->
+              <circle cx="100" cy="60" r="50" fill="none" stroke="url(#p1m)" stroke-width="2.5" opacity="0.5"/>
+              <circle cx="100" cy="60" r="26" fill="url(#p5s)"/>
+              <!-- Inner halo stones -->
+              <circle cx="100" cy="18" r="3.5" fill="#c4c8d8" opacity="0.95"/>
+              <circle cx="118" cy="22" r="3" fill="#c4c8d8" opacity="0.95"/>
+              <circle cx="132" cy="36" r="3" fill="#c4c8d8" opacity="0.95"/>
+              <circle cx="136" cy="56" r="3" fill="#c4c8d8" opacity="0.95"/>
+              <circle cx="126" cy="74" r="3" fill="#c4c8d8" opacity="0.95"/>
+              <circle cx="82" cy="22" r="3" fill="#c4c8d8" opacity="0.95"/>
+              <circle cx="68" cy="36" r="3" fill="#c4c8d8" opacity="0.95"/>
+              <circle cx="64" cy="56" r="3" fill="#c4c8d8" opacity="0.95"/>
+              <circle cx="74" cy="74" r="3" fill="#c4c8d8" opacity="0.95"/>
+              <polygon points="100,34 122,50 100,66 78,50" fill="#4a9fd4" opacity="0.28"/>
+              <circle cx="89" cy="48" r="4.5" fill="white" opacity="0.5"/>
+            </svg>
+          </div>
+          <div class="ring-card-body">
+            <h3 class="ring-card-title">Sapphire Crown</h3>
+            <p class="ring-card-stone"><i class="bi bi-gem me-1"></i>Royal Sapphire · Double Diamond Halo · White Gold</p>
+            <p class="ring-card-desc">A royal blue sapphire set within a double diamond halo, creating a crown-like silhouette of unparalleled brilliance.</p>
+            <div><span class="ring-card-tag">Halo</span><span class="ring-card-tag">Round Cut</span><span class="ring-card-tag">White Gold</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Azure Eternity Band -->
+      <div class="col-md-6 col-lg-4 ring-item" data-cat="band">
+        <div class="ring-card">
+          <div class="ring-visual">
+            <svg viewBox="0 0 200 200" width="160" height="160">
+              <defs>
+                <radialGradient id="p6s" cx="40%" cy="35%" r="55%">
+                  <stop offset="0%" stop-color="#a0d8f0"/><stop offset="50%" stop-color="#1e5f9e"/><stop offset="100%" stop-color="#0a1628"/>
+                </radialGradient>
+              </defs>
+              <!-- Eternity band as thick ring with stones all around -->
+              <circle cx="100" cy="100" r="70" fill="none" stroke="url(#p1m)" stroke-width="26"/>
+              <!-- Stones set around the band -->
+              <circle cx="100" cy="30" r="8" fill="url(#p6s)"/><circle cx="100" cy="30" r="3" fill="white" opacity="0.4"/>
+              <circle cx="142" cy="44" r="8" fill="url(#p6s)"/><circle cx="142" cy="44" r="3" fill="white" opacity="0.4"/>
+              <circle cx="166" cy="82" r="8" fill="url(#p6s)"/><circle cx="166" cy="82" r="3" fill="white" opacity="0.4"/>
+              <circle cx="166" cy="118" r="8" fill="url(#p6s)"/><circle cx="166" cy="118" r="3" fill="white" opacity="0.4"/>
+              <circle cx="142" cy="156" r="8" fill="url(#p6s)"/><circle cx="142" cy="156" r="3" fill="white" opacity="0.4"/>
+              <circle cx="100" cy="170" r="8" fill="url(#p6s)"/><circle cx="100" cy="170" r="3" fill="white" opacity="0.4"/>
+              <circle cx="58" cy="156" r="8" fill="url(#p6s)"/><circle cx="58" cy="156" r="3" fill="white" opacity="0.4"/>
+              <circle cx="34" cy="118" r="8" fill="url(#p6s)"/><circle cx="34" cy="118" r="3" fill="white" opacity="0.4"/>
+              <circle cx="34" cy="82" r="8" fill="url(#p6s)"/><circle cx="34" cy="82" r="3" fill="white" opacity="0.4"/>
+              <circle cx="58" cy="44" r="8" fill="url(#p6s)"/><circle cx="58" cy="44" r="3" fill="white" opacity="0.4"/>
+            </svg>
+          </div>
+          <div class="ring-card-body">
+            <h3 class="ring-card-title">Azure Eternity</h3>
+            <p class="ring-card-stone"><i class="bi bi-gem me-1"></i>Blue Sapphire Channel Set · Sterling Silver</p>
+            <p class="ring-card-desc">Ten matched round blue sapphires channel-set in a continuous sterling silver band. Symbolizing endless devotion.</p>
+            <div><span class="ring-card-tag">Eternity Band</span><span class="ring-card-tag">Channel Set</span><span class="ring-card-tag">Silver</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. London Twist -->
+      <div class="col-md-6 col-lg-4 ring-item" data-cat="solitaire">
+        <div class="ring-card">
+          <div class="ring-visual">
+            <svg viewBox="0 0 200 200" width="160" height="160">
+              <defs>
+                <radialGradient id="p7s" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#6ab0e0"/><stop offset="45%" stop-color="#1a4f8e"/><stop offset="100%" stop-color="#050d1a"/>
+                </radialGradient>
+              </defs>
+              <!-- Twisted shank - two intertwined curves -->
+              <path d="M 82,180 Q 70,140 88,110 Q 106,80 88,55" fill="none" stroke="url(#p1m)" stroke-width="12" stroke-linecap="round"/>
+              <path d="M 118,180 Q 130,140 112,110 Q 94,80 112,55" fill="none" stroke="url(#p2m)" stroke-width="12" stroke-linecap="round"/>
+              <!-- Stone setting -->
+              <rect x="79" y="30" width="42" height="50" rx="4" fill="url(#p1m)"/>
+              <rect x="76" y="27" width="9" height="17" rx="2.5" fill="url(#p1m)"/>
+              <rect x="115" y="27" width="9" height="17" rx="2.5" fill="url(#p1m)"/>
+              <rect x="76" y="63" width="9" height="17" rx="2.5" fill="url(#p1m)"/>
+              <rect x="115" y="63" width="9" height="17" rx="2.5" fill="url(#p1m)"/>
+              <circle cx="100" cy="52" r="25" fill="url(#p7s)"/>
+              <polygon points="100,27 122,44 100,58 78,44" fill="#6ab0e0" opacity="0.32"/>
+              <circle cx="89" cy="41" r="4.5" fill="white" opacity="0.55"/>
+            </svg>
+          </div>
+          <div class="ring-card-body">
+            <h3 class="ring-card-title">London Twist</h3>
+            <p class="ring-card-stone"><i class="bi bi-gem me-1"></i>London Blue Topaz · Twisted Shank · Silver</p>
+            <p class="ring-card-desc">A deeply saturated London blue topaz crowns an intricately twisted sterling silver shank. Architectural meets feminine.</p>
+            <div><span class="ring-card-tag">Solitaire</span><span class="ring-card-tag">Twisted Shank</span><span class="ring-card-tag">Blue Topaz</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Pavé Devotion Band -->
+      <div class="col-md-6 col-lg-4 ring-item" data-cat="band">
+        <div class="ring-card">
+          <div class="ring-visual">
+            <svg viewBox="0 0 200 200" width="160" height="160">
+              <defs>
+                <radialGradient id="p8s" cx="40%" cy="35%" r="55%">
+                  <stop offset="0%" stop-color="#d8eef8"/><stop offset="50%" stop-color="#4a9fd4"/><stop offset="100%" stop-color="#1e5f9e"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="100" r="68" fill="none" stroke="url(#p2m)" stroke-width="28"/>
+              <!-- Two rows of stones -->
+              <circle cx="100" cy="32" r="6" fill="url(#p8s)"/>
+              <circle cx="133" cy="41" r="6" fill="url(#p8s)"/>
+              <circle cx="158" cy="67" r="6" fill="url(#p8s)"/>
+              <circle cx="168" cy="100" r="6" fill="url(#p8s)"/>
+              <circle cx="158" cy="133" r="6" fill="url(#p8s)"/>
+              <circle cx="133" cy="158" r="6" fill="url(#p8s)"/>
+              <circle cx="100" cy="168" r="6" fill="url(#p8s)"/>
+              <circle cx="67" cy="158" r="6" fill="url(#p8s)"/>
+              <circle cx="42" cy="133" r="6" fill="url(#p8s)"/>
+              <circle cx="32" cy="100" r="6" fill="url(#p8s)"/>
+              <circle cx="42" cy="67" r="6" fill="url(#p8s)"/>
+              <circle cx="67" cy="41" r="6" fill="url(#p8s)"/>
+            </svg>
+          </div>
+          <div class="ring-card-body">
+            <h3 class="ring-card-title">Pavé Devotion</h3>
+            <p class="ring-card-stone"><i class="bi bi-gem me-1"></i>Aquamarine Pavé · White Gold Band</p>
+            <p class="ring-card-desc">A full-circle pavé band set with twelve graduating aquamarine stones in polished white gold. Understated luxury.</p>
+            <div><span class="ring-card-tag">Eternity Band</span><span class="ring-card-tag">Pavé Set</span><span class="ring-card-tag">Aquamarine</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. Ocean Marquise -->
+      <div class="col-md-6 col-lg-4 ring-item" data-cat="solitaire">
+        <div class="ring-card">
+          <div class="ring-visual">
+            <svg viewBox="0 0 200 200" width="160" height="160">
+              <defs>
+                <radialGradient id="p9s" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#b0e8ff"/><stop offset="45%" stop-color="#4a9fd4"/><stop offset="100%" stop-color="#1a3255"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="134" r="60" fill="none" stroke="url(#p1m)" stroke-width="16"/>
+              <rect x="78" y="36" width="44" height="60" rx="4" fill="url(#p1m)"/>
+              <rect x="75" y="32" width="9" height="18" rx="2.5" fill="url(#p1m)"/>
+              <rect x="116" y="32" width="9" height="18" rx="2.5" fill="url(#p1m)"/>
+              <rect x="75" y="76" width="9" height="18" rx="2.5" fill="url(#p1m)"/>
+              <rect x="116" y="76" width="9" height="18" rx="2.5" fill="url(#p1m)"/>
+              <!-- Marquise cut stone -->
+              <ellipse cx="100" cy="57" rx="16" ry="28" fill="url(#p9s)"/>
+              <polygon points="100,29 116,50 100,62 84,50" fill="rgba(176,232,255,0.35)"/>
+              <ellipse cx="93" cy="44" rx="4" ry="7" fill="white" opacity="0.4"/>
+            </svg>
+          </div>
+          <div class="ring-card-body">
+            <h3 class="ring-card-title">Ocean Marquise</h3>
+            <p class="ring-card-stone"><i class="bi bi-gem me-1"></i>Aquamarine · Marquise Cut · Sterling Silver</p>
+            <p class="ring-card-desc">The elongating marquise cut maximizes the soft blue luminosity of aquamarine. A sleek, modern take on a vintage silhouette.</p>
+            <div><span class="ring-card-tag">Solitaire</span><span class="ring-card-tag">Marquise Cut</span><span class="ring-card-tag">Aquamarine</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN PROCESS -->
+<section class="section-alt" id="process">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <p class="sec-label">How It's Made</p>
+        <h2 class="sec-title">The Design Process</h2>
+        <div class="sec-divider-left"></div>
+        <p style="color:var(--silver);line-height:1.8;font-size:0.98rem;">
+          Each ring begins as a vision and is refined through a careful, intentional process — from stone selection to final polish.
+        </p>
+      </div>
+      <div class="col-lg-7">
+        <div class="process-step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Stone Selection</strong> — Every design starts with the stone. I source ethically mined sapphires, aquamarines, and topazes, selecting for depth of color, clarity, and cut quality.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Conceptual Sketching</strong> — I sketch multiple mounting configurations to find the silhouette that best honors the stone's unique character and proportions.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>3D Modeling & Rendering</strong> — Digital models allow precise visualization of setting geometry, prong placement, and shank profile before any metal is worked.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">4</div>
+          <div class="step-text"><strong>Metal Fabrication</strong> — Working in sterling silver, white gold, or platinum, I hand-fabricate or oversee CAD-cast shanks and settings to exact tolerances.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">5</div>
+          <div class="step-text"><strong>Setting & Finishing</strong> — The stone is set with precision, then the ring is refined through progressive polishing and finishing to achieve its final brilliance.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-main" style="padding:4rem 0">
+  <div class="container text-center">
+    <p class="sec-label">Try It Yourself</p>
+    <h2 class="sec-title">Design Your Dream Ring</h2>
+    <div class="sec-divider"></div>
+    <p style="color:var(--silver);max-width:480px;margin:0 auto 2rem;line-height:1.75;">
+      Use the interactive Ring Designer to explore stone types, settings, and metals — and visualize your custom creation in real time.
+    </p>
+    <a href="app.html" class="btn-gem">Open Ring Designer</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <p class="footer-brand">Ana Wright</p>
+        <p class="footer-text">Ring Designer &amp; Jewelry Artist</p>
+        <p class="footer-text">Crafting bespoke gemstone rings in silver and stone.</p>
+        <div class="mt-3">
+          <a href="#" class="social-icon" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="social-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+          <a href="#" class="social-icon" aria-label="GitHub"><i class="bi bi-github"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 offset-lg-1">
+        <p class="ftr-head">Navigation</p>
+        <a href="index.html" class="ftr-link">Home</a>
+        <a href="portfolio.html" class="ftr-link">Ring Designs</a>
+        <a href="resume.html" class="ftr-link">Résumé</a>
+        <a href="scratch.html" class="ftr-link">Scratch Page</a>
+        <a href="app.html" class="ftr-link">Ring App</a>
+      </div>
+      <div class="col-lg-3">
+        <p class="ftr-head">Ring Styles</p>
+        <p class="footer-text">Solitaire Settings</p>
+        <p class="footer-text">Halo Designs</p>
+        <p class="footer-text">Three-Stone Rings</p>
+        <p class="footer-text">Eternity Bands</p>
+      </div>
+      <div class="col-lg-2">
+        <p class="ftr-head">Stones</p>
+        <p class="footer-text">Blue Sapphire</p>
+        <p class="footer-text">Aquamarine</p>
+        <p class="footer-text">Blue Topaz</p>
+        <p class="footer-text">London Blue Topaz</p>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <p class="footer-text mb-0">&copy; 2025 Ana Wright. All rights reserved.</p>
+      <a href="#top" class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+        <i class="bi bi-arrow-up"></i> Back to Top
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function filterCards(btn, cat) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.ring-item').forEach(item => {
+      if (cat === 'all' || item.dataset.cat === cat) {
+        item.style.display = '';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+</html>

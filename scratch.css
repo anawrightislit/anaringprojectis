@@ -1,0 +1,516 @@
+/* ============================================================
+   scratch.css — Custom stylesheet for Ana Wright's Scratch Page
+   No Bootstrap. Demonstrates: font colors, font families,
+   div-based layout, 4+ style definitions.
+   ============================================================ */
+
+/* ---- FONT IMPORTS ---- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+/* ---- CSS VARIABLES ---- */
+:root {
+  --deep-navy:   #0a1628;
+  --navy:        #1a3255;
+  --sapphire:    #1e5f9e;
+  --mid-blue:    #2e7dc4;
+  --light-blue:  #4a9fd4;
+  --aquamarine:  #7ec8e3;
+  --silver:      #b8c0cc;
+  --near-white:  #f0f6fc;
+  --white:       #ffffff;
+  --font-serif:  'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans:   'Lato', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ============================================================
+   1. RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);       /* font-family definition */
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--near-white);             /* font-color definition */
+  background-color: var(--deep-navy);  /* custom background color */
+  background-image:
+    radial-gradient(ellipse 280px 200px at 5% 20%, rgba(74,159,212,0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 200px 160px at 90% 15%, rgba(126,200,227,0.3) 0%, transparent 70%),
+    radial-gradient(ellipse 160px 120px at 50% 50%, rgba(30,95,158,0.25) 0%, transparent 70%),
+    radial-gradient(ellipse 220px 170px at 20% 80%, rgba(46,125,196,0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 150px 120px at 75% 70%, rgba(74,159,212,0.3) 0%, transparent 70%),
+    radial-gradient(circle 1.5px at 12% 30%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(circle 2px at 82% 18%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(circle 1px at 45% 65%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(circle 1.5px at 68% 42%, rgba(255,255,255,0.65) 0%, transparent 100%),
+    radial-gradient(circle 1px at 30% 55%, rgba(255,255,255,0.45) 0%, transparent 100%);
+}
+
+/* ============================================================
+   2. NAVIGATION DIV
+   ============================================================ */
+#scratch-nav {
+  background-color: rgba(10, 22, 40, 0.96);
+  border-bottom: 1px solid rgba(74, 159, 212, 0.25);
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+#scratch-nav .nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+#scratch-nav .nav-brand {
+  font-family: var(--font-serif);      /* font-family on nav brand */
+  font-size: 1.2rem;
+  color: var(--aquamarine);            /* font-color on nav brand */
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#scratch-nav .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  list-style: none;
+}
+
+#scratch-nav .nav-links a {
+  color: var(--silver);                /* font-color on nav links */
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.8rem;
+  border-radius: 2px;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+#scratch-nav .nav-links a:hover {
+  color: var(--aquamarine);
+  background-color: rgba(74, 159, 212, 0.1);
+}
+
+/* ============================================================
+   3. HERO / TOP ANCHOR DIV
+   ============================================================ */
+#hero-anchor {
+  padding: 7rem 2rem 4rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(74, 159, 212, 0.15);
+}
+
+#hero-anchor .hero-label {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--aquamarine);             /* font-color definition */
+  margin-bottom: 0.8rem;
+}
+
+#hero-anchor h1 {
+  font-family: var(--font-serif);      /* font-family on headings */
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  color: var(--white);                  /* font-color definition */
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+
+#hero-anchor .hero-divider {
+  width: 70px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--light-blue), var(--aquamarine), var(--light-blue), transparent);
+  margin: 1.2rem auto;
+}
+
+#hero-anchor p {
+  font-size: 1.05rem;
+  color: var(--silver);                 /* font-color on body text */
+  max-width: 580px;
+  margin: 0 auto 2rem;
+  line-height: 1.8;
+}
+
+/* ============================================================
+   4. CONTENT WRAPPER DIV  (positions all main content)
+   ============================================================ */
+#content-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+}
+
+/* ============================================================
+   5. SECTION BLOCK DIV  (each content section)
+   ============================================================ */
+.section-block {
+  margin-bottom: 5rem;
+  padding-bottom: 5rem;
+  border-bottom: 1px solid rgba(74, 159, 212, 0.12);
+}
+
+.section-block:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.section-label {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--aquamarine);
+  margin-bottom: 0.4rem;
+}
+
+.section-block h2 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.section-block h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--near-white);
+  margin-bottom: 0.5rem;
+}
+
+.section-divider {
+  width: 55px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--sapphire), var(--aquamarine));
+  margin: 0 0 2rem;
+}
+
+.section-divider-center {
+  width: 55px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--sapphire), var(--aquamarine));
+  margin: 0 auto 2rem;
+}
+
+/* ============================================================
+   6. TYPOGRAPHY
+   ============================================================ */
+p {
+  color: var(--silver);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  font-size: 0.98rem;
+}
+
+p:last-child { margin-bottom: 0; }
+
+strong { color: var(--near-white); }
+
+a {
+  color: var(--light-blue);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover { color: var(--aquamarine); }
+
+/* ============================================================
+   7. LISTS (nested list styles)
+   ============================================================ */
+ol.outer-list {
+  color: var(--near-white);
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  line-height: 1.8;
+  padding-left: 1.5rem;
+  margin-bottom: 0;
+}
+
+ol.outer-list > li {
+  margin-bottom: 1.2rem;
+  color: var(--near-white);
+}
+
+ol.outer-list > li > span {
+  color: var(--aquamarine);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+ul.inner-list {
+  list-style: none;
+  padding-left: 1rem;
+  margin-top: 0.4rem;
+}
+
+ul.inner-list li {
+  color: var(--silver);
+  font-size: 0.92rem;
+  padding: 0.25rem 0;
+  padding-left: 1.2rem;
+  position: relative;
+}
+
+ul.inner-list li::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  color: var(--mid-blue);
+  font-size: 0.55rem;
+  top: 0.55rem;
+}
+
+/* ============================================================
+   8. IMAGE BLOCK
+   ============================================================ */
+.image-block {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.image-block img,
+.image-block svg {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid rgba(74,159,212,0.25);
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.image-caption {
+  font-size: 0.8rem;
+  color: var(--silver);
+  letter-spacing: 0.08em;
+  margin-top: 0.6rem;
+  font-style: italic;
+}
+
+/* ============================================================
+   9. VIDEO EMBED
+   ============================================================ */
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(74,159,212,0.25);
+  border-radius: 4px;
+  margin: 1.5rem 0;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: 0;
+}
+
+/* ============================================================
+   10. TABLEAU EMBED
+   ============================================================ */
+.tableau-container {
+  width: 100%;
+  border: 1px solid rgba(74,159,212,0.25);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 1.5rem 0;
+  background: rgba(26,50,85,0.3);
+  min-height: 520px;
+}
+
+/* ============================================================
+   11. TWO-COLUMN LAYOUT DIV
+   ============================================================ */
+.two-col {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.two-col .col-text   { flex: 1 1 340px; }
+.two-col .col-visual { flex: 1 1 280px; }
+
+/* ============================================================
+   12. INFO CARDS
+   ============================================================ */
+.info-card {
+  background: rgba(26, 50, 85, 0.45);
+  border: 1px solid rgba(74,159,212,0.2);
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  transition: border-color 0.25s;
+}
+
+.info-card:hover {
+  border-color: rgba(74,159,212,0.5);
+}
+
+.info-card h4 {
+  font-family: var(--font-serif);
+  color: var(--white);
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+.info-card p {
+  font-size: 0.88rem;
+  margin-bottom: 0;
+}
+
+/* ============================================================
+   13. ANCHOR LINK HIGHLIGHT (on-page anchor target)
+   ============================================================ */
+:target {
+  scroll-margin-top: 80px;
+}
+
+/* ============================================================
+   14. TABLE OF CONTENTS
+   ============================================================ */
+#toc {
+  background: rgba(26, 50, 85, 0.5);
+  border: 1px solid rgba(74, 159, 212, 0.25);
+  border-radius: 4px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 3rem;
+  display: inline-block;
+  min-width: 280px;
+}
+
+#toc h3 {
+  font-family: var(--font-serif);
+  color: var(--aquamarine);
+  font-size: 1rem;
+  margin-bottom: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+#toc ol {
+  padding-left: 1.2rem;
+  margin: 0;
+  color: var(--silver);
+}
+
+#toc ol li {
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+}
+
+#toc ol li a {
+  color: var(--light-blue);
+}
+
+#toc ol li a:hover {
+  color: var(--aquamarine);
+}
+
+/* ============================================================
+   15. BACK TO TOP BUTTON
+   ============================================================ */
+.back-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--aquamarine);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.45rem 1rem;
+  border: 1px solid rgba(126, 200, 227, 0.3);
+  border-radius: 2px;
+  transition: all 0.25s;
+  font-family: var(--font-sans);
+}
+
+.back-top-btn:hover {
+  background: rgba(126, 200, 227, 0.1);
+  color: var(--aquamarine);
+}
+
+/* ============================================================
+   16. FOOTER DIV
+   ============================================================ */
+#scratch-footer {
+  background: #050d1a;
+  border-top: 1px solid rgba(74, 159, 212, 0.18);
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+#scratch-footer .footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+#scratch-footer .footer-brand {
+  font-family: var(--font-serif);
+  color: var(--aquamarine);
+  font-size: 1.1rem;
+}
+
+#scratch-footer p {
+  color: rgba(184, 192, 204, 0.65);
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+#scratch-footer .footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+#scratch-footer .footer-nav a {
+  color: rgba(184, 192, 204, 0.7);
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+#scratch-footer .footer-nav a:hover {
+  color: var(--aquamarine);
+}
+
+/* ============================================================
+   17. RESPONSIVE
+   ============================================================ */
+@media (max-width: 700px) {
+  #hero-anchor { padding: 5rem 1.2rem 3rem; }
+  #content-wrapper { padding: 2rem 1.2rem 4rem; }
+  #scratch-nav { padding: 0.8rem 1.2rem; }
+  .two-col { flex-direction: column; gap: 1.5rem; }
+  #scratch-footer .footer-inner { flex-direction: column; text-align: center; }
+  #scratch-footer .footer-nav { justify-content: center; }
+}

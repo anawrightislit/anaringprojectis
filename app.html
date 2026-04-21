@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ring Designer | Ana Wright</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       VARIABLES & RESET
+       ============================================================ */
+    :root {
+      --deep-navy:  #0a1628;
+      --navy:       #1a3255;
+      --sapphire:   #1e5f9e;
+      --mid-blue:   #2e7dc4;
+      --light-blue: #4a9fd4;
+      --aquamarine: #7ec8e3;
+      --silver:     #b8c0cc;
+      --near-white: #f0f6fc;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: var(--deep-navy);
+      background-image:
+        radial-gradient(ellipse 300px 220px at 5% 15%, rgba(74,159,212,0.38) 0%, transparent 70%),
+        radial-gradient(ellipse 220px 180px at 92% 20%, rgba(126,200,227,0.28) 0%, transparent 70%),
+        radial-gradient(ellipse 200px 160px at 50% 60%, rgba(30,95,158,0.22) 0%, transparent 70%),
+        radial-gradient(ellipse 180px 140px at 15% 80%, rgba(46,125,196,0.28) 0%, transparent 70%),
+        radial-gradient(ellipse 240px 180px at 80% 75%, rgba(74,159,212,0.25) 0%, transparent 70%);
+      color: var(--near-white);
+      min-height: 100vh;
+    }
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    .navbar {
+      background: rgba(10,22,40,0.96);
+      border-bottom: 1px solid rgba(74,159,212,0.25);
+      backdrop-filter: blur(10px);
+      padding: 0.85rem 2rem;
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem;
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      color: var(--aquamarine);
+      text-decoration: none; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.1rem; list-style: none; }
+    .nav-links a {
+      color: var(--silver); text-decoration: none;
+      font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.4rem 0.75rem; border-radius: 2px; transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover { color: var(--aquamarine); background: rgba(74,159,212,0.1); }
+    .nav-links a.active { color: var(--aquamarine); }
+
+    /* ============================================================
+       PAGE HEADER
+       ============================================================ */
+    .page-header {
+      text-align: center;
+      padding: 3.5rem 2rem 2.5rem;
+      border-bottom: 1px solid rgba(74,159,212,0.12);
+    }
+    .page-header .label { color: var(--aquamarine); font-size: 0.76rem; letter-spacing: 0.28em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .page-header h1 { font-size: clamp(1.9rem, 5vw, 3rem); color: #fff; margin-bottom: 0.4rem; }
+    .header-divider { width: 60px; height: 2px; background: linear-gradient(90deg, var(--sapphire), var(--aquamarine)); margin: 1rem auto; }
+    .page-header p { color: var(--silver); font-size: 0.95rem; max-width: 520px; margin: 0 auto; line-height: 1.7; }
+
+    /* ============================================================
+       APP LAYOUT
+       ============================================================ */
+    .app-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .app-shell { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       CONTROLS PANEL
+       ============================================================ */
+    .controls-panel {
+      background: rgba(26,50,85,0.45);
+      border: 1px solid rgba(74,159,212,0.2);
+      border-radius: 6px;
+      padding: 2rem;
+    }
+    .panel-title {
+      font-family: 'Playfair Display', serif;
+      color: #fff; font-size: 1.35rem; margin-bottom: 0.25rem;
+    }
+    .panel-subtitle { color: var(--silver); font-size: 0.85rem; margin-bottom: 2rem; }
+    .control-group { margin-bottom: 1.6rem; }
+    .control-label {
+      display: block;
+      color: var(--aquamarine); font-size: 0.72rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 0.6rem; font-weight: 700;
+    }
+    .option-grid { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .opt-btn {
+      background: rgba(10,22,40,0.7);
+      border: 1px solid rgba(74,159,212,0.22);
+      color: var(--silver);
+      font-size: 0.78rem; letter-spacing: 0.06em;
+      padding: 0.4rem 0.9rem; border-radius: 2px;
+      cursor: pointer; transition: all 0.2s;
+      font-family: 'Lato', sans-serif;
+    }
+    .opt-btn:hover { border-color: rgba(74,159,212,0.55); color: var(--near-white); }
+    .opt-btn.selected {
+      background: rgba(30,95,158,0.45);
+      border-color: var(--light-blue);
+      color: var(--aquamarine);
+      box-shadow: 0 0 10px rgba(74,159,212,0.2);
+    }
+    .ctrl-divider { height: 1px; background: rgba(74,159,212,0.12); margin: 1.6rem 0; }
+
+    /* Name & Price */
+    .design-name-input {
+      width: 100%;
+      background: rgba(10,22,40,0.7);
+      border: 1px solid rgba(74,159,212,0.25);
+      border-radius: 2px;
+      color: var(--near-white);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.92rem;
+      padding: 0.6rem 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .design-name-input:focus { border-color: var(--light-blue); }
+    .design-name-input::placeholder { color: rgba(184,192,204,0.45); }
+    .price-display {
+      display: flex; align-items: baseline; gap: 0.5rem; margin: 1.2rem 0 1.6rem;
+    }
+    .price-label { color: var(--silver); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .price-value {
+      font-family: 'Playfair Display', serif;
+      color: var(--aquamarine); font-size: 2.1rem; line-height: 1;
+    }
+    .price-est { color: rgba(126,200,227,0.5); font-size: 0.72rem; margin-left: 0.2rem; }
+
+    /* Buttons */
+    .btn-save {
+      width: 100%;
+      background: linear-gradient(135deg, var(--sapphire), var(--mid-blue));
+      border: 1px solid var(--light-blue);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase;
+      border-radius: 2px; cursor: pointer;
+      font-family: 'Lato', sans-serif;
+      transition: all 0.25s; margin-bottom: 0.6rem;
+    }
+    .btn-save:hover { background: linear-gradient(135deg,var(--mid-blue),var(--light-blue)); box-shadow: 0 0 18px rgba(74,159,212,0.5); transform: translateY(-1px); }
+    .btn-reset {
+      width: 100%; background: transparent;
+      border: 1px solid rgba(184,192,204,0.25); color: var(--silver);
+      padding: 0.6rem; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+      border-radius: 2px; cursor: pointer;
+      font-family: 'Lato', sans-serif; transition: all 0.2s;
+    }
+    .btn-reset:hover { border-color: rgba(184,192,204,0.5); color: var(--near-white); }
+
+    /* ============================================================
+       PREVIEW PANEL
+       ============================================================ */
+    .preview-panel {
+      background: rgba(26,50,85,0.45);
+      border: 1px solid rgba(74,159,212,0.2);
+      border-radius: 6px;
+      padding: 2rem;
+      display: flex; flex-direction: column; align-items: center;
+      position: sticky; top: 80px;
+    }
+    .preview-title { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.15rem; margin-bottom: 0.2rem; text-align: center; }
+    .preview-subtitle { color: var(--silver); font-size: 0.8rem; margin-bottom: 1.5rem; text-align: center; }
+    #ring-svg-container {
+      width: 100%; max-width: 300px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(30,95,158,0.15) 0%, transparent 70%),
+                  linear-gradient(180deg, #0d1e35 0%, #0a1628 100%);
+      border: 1px solid rgba(74,159,212,0.15);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 360px; margin-bottom: 1.5rem;
+    }
+    #ring-svg-container svg { display: block; }
+    .design-summary {
+      width: 100%; background: rgba(10,22,40,0.5);
+      border: 1px solid rgba(74,159,212,0.15); border-radius: 4px;
+      padding: 1rem 1.2rem;
+    }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(74,159,212,0.08);
+      font-size: 0.84rem;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-key { color: var(--silver); }
+    .summary-val { color: var(--near-white); font-weight: 700; text-align: right; }
+
+    /* ============================================================
+       WISHLIST
+       ============================================================ */
+    .wishlist-section {
+      max-width: 1200px; margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+    }
+    .wishlist-header {
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;
+      gap: 0.5rem; margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(74,159,212,0.15);
+    }
+    .wishlist-header h2 { font-size: 1.5rem; color: #fff; }
+    .wishlist-header .wl-count { color: var(--aquamarine); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; }
+    #wishlist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+    .wl-card {
+      background: rgba(26,50,85,0.45); border: 1px solid rgba(74,159,212,0.18);
+      border-radius: 4px; padding: 1.3rem;
+      transition: border-color 0.2s;
+    }
+    .wl-card:hover { border-color: rgba(74,159,212,0.45); }
+    .wl-card-name { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .wl-card-detail { color: var(--silver); font-size: 0.82rem; line-height: 1.7; margin-bottom: 0.8rem; }
+    .wl-card-price { color: var(--aquamarine); font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 0.8rem; }
+    .wl-card-date { color: rgba(184,192,204,0.45); font-size: 0.75rem; margin-bottom: 0.9rem; }
+    .btn-remove {
+      background: transparent; border: 1px solid rgba(184,192,204,0.2);
+      color: rgba(184,192,204,0.6); font-size: 0.72rem; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 2px;
+      cursor: pointer; font-family: 'Lato', sans-serif; transition: all 0.2s;
+    }
+    .btn-remove:hover { border-color: rgba(220,80,80,0.5); color: rgba(220,130,130,0.9); }
+    .wishlist-empty { color: var(--silver); font-size: 0.92rem; text-align: center; padding: 2.5rem; }
+
+    /* ============================================================
+       TOAST NOTIFICATION
+       ============================================================ */
+    #toast {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 9999;
+      background: rgba(26,50,85,0.95); border: 1px solid var(--light-blue);
+      border-radius: 4px; padding: 0.75rem 1.3rem;
+      color: var(--near-white); font-size: 0.88rem;
+      transform: translateY(100px); opacity: 0;
+      transition: all 0.35s ease;
+      pointer-events: none;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+    #toast .toast-icon { color: var(--aquamarine); margin-right: 0.5rem; }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      background: #050d1a; border-top: 1px solid rgba(74,159,212,0.15);
+      padding: 2rem 2rem; text-align: center;
+    }
+    footer .inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    footer .ftr-brand { font-family: 'Playfair Display', serif; color: var(--aquamarine); font-size: 1.1rem; }
+    footer p { color: rgba(184,192,204,0.6); font-size: 0.82rem; }
+    footer ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
+    footer a { color: rgba(184,192,204,0.65); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+    footer a:hover { color: var(--aquamarine); }
+    .back-top { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--aquamarine); text-decoration: none; font-size: 0.76rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.4rem 0.85rem; border: 1px solid rgba(126,200,227,0.28); border-radius: 2px; transition: all 0.2s; }
+    .back-top:hover { background: rgba(126,200,227,0.08); color: var(--aquamarine); }
+  </style>
+</head>
+<body id="top">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <svg width="18" height="18" viewBox="0 0 40 40">
+      <circle cx="20" cy="28" r="13" fill="none" stroke="#7ec8e3" stroke-width="4"/>
+      <polygon points="20,5 30,15 20,21 10,15" fill="#4a9fd4" opacity="0.9"/>
+      <polygon points="20,5 30,15 20,11" fill="#7ec8e3" opacity="0.65"/>
+    </svg>
+    Ana Wright
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="resume.html">Résumé</a></li>
+    <li><a href="scratch.html">The Craft</a></li>
+    <li><a href="app.html" class="active">Ring App</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <p class="label">Interactive Tool</p>
+  <h1>Ring Designer</h1>
+  <div class="header-divider"></div>
+  <p>Customize every detail of your dream ring — choose your stone, cut, setting, and metal. Watch your design come to life in real time.</p>
+</header>
+
+<!-- APP SHELL -->
+<div class="app-shell">
+
+  <!-- CONTROLS -->
+  <div class="controls-panel">
+    <h2 class="panel-title">Customize Your Ring</h2>
+    <p class="panel-subtitle">Select options below to build your design</p>
+
+    <!-- Ring Style -->
+    <div class="control-group">
+      <label class="control-label">Ring Style</label>
+      <div class="option-grid" id="grp-style">
+        <button class="opt-btn selected" data-group="style" data-val="solitaire">Solitaire</button>
+        <button class="opt-btn" data-group="style" data-val="halo">Halo</button>
+        <button class="opt-btn" data-group="style" data-val="three-stone">Three-Stone</button>
+        <button class="opt-btn" data-group="style" data-val="eternity">Eternity Band</button>
+      </div>
+    </div>
+
+    <!-- Stone Type -->
+    <div class="control-group">
+      <label class="control-label">Stone Type</label>
+      <div class="option-grid" id="grp-stone">
+        <button class="opt-btn selected" data-group="stone" data-val="sapphire">Sapphire</button>
+        <button class="opt-btn" data-group="stone" data-val="aquamarine">Aquamarine</button>
+        <button class="opt-btn" data-group="stone" data-val="diamond">Diamond</button>
+        <button class="opt-btn" data-group="stone" data-val="bluetopaz">Blue Topaz</button>
+        <button class="opt-btn" data-group="stone" data-val="amethyst">Amethyst</button>
+      </div>
+    </div>
+
+    <!-- Stone Cut -->
+    <div class="control-group" id="cut-group">
+      <label class="control-label">Stone Cut</label>
+      <div class="option-grid" id="grp-cut">
+        <button class="opt-btn selected" data-group="cut" data-val="round">Round</button>
+        <button class="opt-btn" data-group="cut" data-val="oval">Oval</button>
+        <button class="opt-btn" data-group="cut" data-val="cushion">Cushion</button>
+        <button class="opt-btn" data-group="cut" data-val="emerald">Emerald</button>
+        <button class="opt-btn" data-group="cut" data-val="princess">Princess</button>
+        <button class="opt-btn" data-group="cut" data-val="marquise">Marquise</button>
+      </div>
+    </div>
+
+    <!-- Stone Size -->
+    <div class="control-group">
+      <label class="control-label">Stone Size</label>
+      <div class="option-grid" id="grp-size">
+        <button class="opt-btn" data-group="size" data-val="small">Small (0.5ct)</button>
+        <button class="opt-btn selected" data-group="size" data-val="medium">Medium (1ct)</button>
+        <button class="opt-btn" data-group="size" data-val="large">Large (1.8ct)</button>
+      </div>
+    </div>
+
+    <!-- Metal -->
+    <div class="control-group">
+      <label class="control-label">Band Metal</label>
+      <div class="option-grid" id="grp-metal">
+        <button class="opt-btn selected" data-group="metal" data-val="silver">Sterling Silver</button>
+        <button class="opt-btn" data-group="metal" data-val="whitegold">White Gold</button>
+        <button class="opt-btn" data-group="metal" data-val="platinum">Platinum</button>
+      </div>
+    </div>
+
+    <!-- Band Style -->
+    <div class="control-group">
+      <label class="control-label">Band Style</label>
+      <div class="option-grid" id="grp-band">
+        <button class="opt-btn selected" data-group="band" data-val="classic">Classic</button>
+        <button class="opt-btn" data-group="band" data-val="twisted">Twisted</button>
+        <button class="opt-btn" data-group="band" data-val="pave">Pavé Accents</button>
+      </div>
+    </div>
+
+    <div class="ctrl-divider"></div>
+
+    <!-- Name Your Design -->
+    <div class="control-group">
+      <label class="control-label" for="design-name">Design Name</label>
+      <input id="design-name" class="design-name-input" type="text" placeholder="e.g. My Sapphire Dream..." maxlength="50">
+    </div>
+
+    <!-- Price -->
+    <div class="price-display">
+      <span class="price-label">Est. Price</span>
+      <span class="price-value" id="price-display">$300</span>
+      <span class="price-est">USD (estimate)</span>
+    </div>
+
+    <!-- Actions -->
+    <button class="btn-save" onclick="saveToWishlist()">♡ Save to Wishlist</button>
+    <button class="btn-reset" onclick="resetDesign()">Reset to Default</button>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="preview-panel">
+    <h3 class="preview-title">Your Ring Preview</h3>
+    <p class="preview-subtitle">Updates instantly as you customize</p>
+    <div id="ring-svg-container">
+      <!-- SVG injected by JS -->
+    </div>
+    <div class="design-summary">
+      <div class="summary-row"><span class="summary-key">Style</span><span class="summary-val" id="sum-style">Solitaire</span></div>
+      <div class="summary-row"><span class="summary-key">Stone</span><span class="summary-val" id="sum-stone">Blue Sapphire</span></div>
+      <div class="summary-row"><span class="summary-key">Cut</span><span class="summary-val" id="sum-cut">Round</span></div>
+      <div class="summary-row"><span class="summary-key">Size</span><span class="summary-val" id="sum-size">Medium (1ct)</span></div>
+      <div class="summary-row"><span class="summary-key">Metal</span><span class="summary-val" id="sum-metal">Sterling Silver</span></div>
+      <div class="summary-row"><span class="summary-key">Band</span><span class="summary-val" id="sum-band">Classic</span></div>
+    </div>
+  </div>
+
+</div><!-- /app-shell -->
+
+<!-- WISHLIST -->
+<section class="wishlist-section" id="wishlist">
+  <div class="wishlist-header">
+    <h2>Saved Wishlist</h2>
+    <span class="wl-count" id="wl-count">0 designs saved</span>
+  </div>
+  <div id="wishlist-grid">
+    <p class="wishlist-empty">Your wishlist is empty. Save a design above to get started!</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="inner">
+    <p class="ftr-brand">Ana Wright</p>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="resume.html">Résumé</a></li>
+      <li><a href="scratch.html">The Craft</a></li>
+    </ul>
+    <a href="#top" class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Top</a>
+  </div>
+  <p style="margin-top:1rem;">&copy; 2025 Ana Wright. All rights reserved.</p>
+</footer>
+
+<!-- TOAST -->
+<div id="toast"><span class="toast-icon">♡</span><span id="toast-msg">Design saved!</span></div>
+
+<!-- ============================================================
+     JAVASCRIPT — RING DESIGNER ENGINE
+     ============================================================ -->
+<script>
+  // ---- DESIGN STATE ----
+  const state = {
+    style: 'solitaire',
+    stone: 'sapphire',
+    cut: 'round',
+    size: 'medium',
+    metal: 'silver',
+    band: 'classic'
+  };
+
+  // ---- LABEL MAPS ----
+  const labels = {
+    style: { solitaire:'Solitaire', halo:'Halo', 'three-stone':'Three-Stone', eternity:'Eternity Band' },
+    stone: { sapphire:'Blue Sapphire', aquamarine:'Aquamarine', diamond:'Diamond', bluetopaz:'Blue Topaz', amethyst:'Amethyst' },
+    cut:   { round:'Round', oval:'Oval', cushion:'Cushion', emerald:'Emerald Cut', princess:'Princess', marquise:'Marquise' },
+    size:  { small:'Small (0.5ct)', medium:'Medium (1ct)', large:'Large (1.8ct)' },
+    metal: { silver:'Sterling Silver', whitegold:'White Gold', platinum:'Platinum' },
+    band:  { classic:'Classic', twisted:'Twisted', pave:'Pavé Accents' }
+  };
+
+  // ---- PRICE ENGINE ----
+  const pricing = {
+    metal:  { silver: 120,  whitegold: 280,  platinum: 440 },
+    style:  { solitaire: 0, halo: 220, 'three-stone': 320, eternity: 420 },
+    stone:  { sapphire: 220, aquamarine: 140, diamond: 580, bluetopaz: 90, amethyst: 110 },
+    size:   { small: 0.72, medium: 1.0, large: 1.42 },
+    cut:    { round: 0, oval: 25, cushion: 15, emerald: 8, princess: 5, marquise: 30 },
+    band:   { classic: 0, twisted: 65, pave: 130 }
+  };
+
+  function calcPrice() {
+    const base = (pricing.metal[state.metal] + pricing.style[state.style] + pricing.stone[state.stone]);
+    const sized = base * pricing.size[state.size];
+    return Math.round(sized + pricing.cut[state.cut] + pricing.band[state.band]);
+  }
+
+  // ---- STONE COLORS ----
+  const stoneColors = {
+    sapphire:   { a:'#b8e0ff', b:'#4a9fd4', c:'#1a50a0', d:'#0a1e50' },
+    aquamarine: { a:'#dff7ff', b:'#7ec8e3', c:'#3a9ab8', d:'#1a5068' },
+    diamond:    { a:'#ffffff', b:'#e8f8ff', c:'#c0e0f8', d:'#90b8d8' },
+    bluetopaz:  { a:'#c0e8ff', b:'#58aee0', c:'#2878c8', d:'#104070' },
+    amethyst:   { a:'#f0d0ff', b:'#c080e8', c:'#8040b8', d:'#501888' }
+  };
+
+  // ---- METAL COLORS ----
+  const metalColors = {
+    silver:    { a:'#f4f8fc', b:'#d4e0ec', c:'#b0bac8', d:'#606878' },
+    whitegold: { a:'#faf6ee', b:'#e0d8c8', c:'#c0b8a4', d:'#706858' },
+    platinum:  { a:'#f0f4ff', b:'#d8e0f4', c:'#b4bcd4', d:'#6070a0' }
+  };
+
+  // ---- SVG GENERATION ----
+  function makeDefs(id) {
+    const sc = stoneColors[state.stone];
+    const mc = metalColors[state.metal];
+    return `
+      <radialGradient id="sg${id}" cx="35%" cy="28%" r="65%">
+        <stop offset="0%"   stop-color="${sc.a}"/>
+        <stop offset="28%"  stop-color="${sc.b}"/>
+        <stop offset="68%"  stop-color="${sc.c}"/>
+        <stop offset="100%" stop-color="${sc.d}"/>
+      </radialGradient>
+      <radialGradient id="mg${id}" cx="28%" cy="22%" r="72%">
+        <stop offset="0%"   stop-color="${mc.a}"/>
+        <stop offset="35%"  stop-color="${mc.b}"/>
+        <stop offset="70%"  stop-color="${mc.c}"/>
+        <stop offset="100%" stop-color="${mc.d}"/>
+      </radialGradient>
+      <linearGradient id="shank${id}" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%"   stop-color="${mc.d}"/>
+        <stop offset="28%"  stop-color="${mc.b}"/>
+        <stop offset="70%"  stop-color="${mc.c}"/>
+        <stop offset="100%" stop-color="${mc.d}"/>
+      </linearGradient>
+      <filter id="glow${id}" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="3.5" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>`;
+  }
+
+  // Stone shape generator
+  function stoneShape(cx, cy, r, id) {
+    const sc = stoneColors[state.stone];
+    const hi = 'rgba(255,255,255,0.22)';
+    const sp1 = `<circle cx="${cx - r*0.28}" cy="${cy - r*0.38}" r="${r*0.13}" fill="white" opacity="0.7"/>`;
+    const sp2 = `<circle cx="${cx + r*0.18}" cy="${cy - r*0.52}" r="${r*0.07}" fill="white" opacity="0.85"/>`;
+    const glow = ` filter="url(#glow${id})"`;
+
+    switch (state.cut) {
+      case 'round': {
+        const pts = `${cx},${cy-r} ${cx+r*.7},${cy-r*.3} ${cx},${cy-r*.05}`;
+        return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#sg${id})"${glow}/>
+          <polygon points="${pts}" fill="${hi}"/>
+          <polygon points="${cx},${cy-r} ${cx-r*.7},${cy-r*.3} ${cx},${cy-r*.05}" fill="${hi}" opacity="0.5"/>
+          ${sp1}${sp2}`;
+      }
+      case 'oval': {
+        const rx = r * 0.72, ry = r;
+        return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#sg${id})"${glow}/>
+          <polygon points="${cx},${cy-ry} ${cx+rx*.75},${cy-ry*.3} ${cx},${cy-ry*.05}" fill="${hi}"/>
+          ${sp1}${sp2}`;
+      }
+      case 'cushion': {
+        const rr = r * 0.28;
+        return `<rect x="${cx-r*.88}" y="${cy-r}" width="${r*1.76}" height="${r*2}" rx="${rr}" fill="url(#sg${id})"${glow}/>
+          <polygon points="${cx-r*.88},${cy-r} ${cx},${cy-r} ${cx+r*.88},${cy-r} ${cx},${cy-r*.2}" fill="${hi}" opacity="0.7"/>
+          ${sp1}${sp2}`;
+      }
+      case 'emerald': {
+        const ew = r*0.72, eh = r;
+        const cut = r*0.2;
+        return `<polygon points="${cx-ew+cut},${cy-eh} ${cx+ew-cut},${cy-eh} ${cx+ew},${cy-eh+cut} ${cx+ew},${cy+eh-cut} ${cx+ew-cut},${cy+eh} ${cx-ew+cut},${cy+eh} ${cx-ew},${cy+eh-cut} ${cx-ew},${cy-eh+cut}" fill="url(#sg${id})"${glow}/>
+          <line x1="${cx-ew+cut}" y1="${cy-eh*0.35}" x2="${cx+ew-cut}" y2="${cy-eh*0.35}" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+          <line x1="${cx-ew+cut}" y1="${cy+eh*0.35}" x2="${cx+ew-cut}" y2="${cy+eh*0.35}" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+          ${sp1}`;
+      }
+      case 'princess': {
+        const pr = r * 0.85;
+        return `<rect x="${cx-pr}" y="${cy-pr}" width="${pr*2}" height="${pr*2}" fill="url(#sg${id})"${glow}/>
+          <polygon points="${cx-pr},${cy-pr} ${cx+pr},${cy-pr} ${cx},${cy-pr*.2}" fill="${hi}" opacity="0.65"/>
+          <polygon points="${cx-pr},${cy+pr} ${cx+pr},${cy+pr} ${cx},${cy+pr*.2}" fill="${hi}" opacity="0.2"/>
+          ${sp1}${sp2}`;
+      }
+      case 'marquise': {
+        const mx = r*0.58, my = r;
+        return `<ellipse cx="${cx}" cy="${cy}" rx="${mx}" ry="${my}" fill="url(#sg${id})"${glow}/>
+          <line x1="${cx}" y1="${cy-my}" x2="${cx}" y2="${cy+my}" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <line x1="${cx-mx}" y1="${cy}" x2="${cx+mx}" y2="${cy}" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <polygon points="${cx},${cy-my} ${cx+mx*.7},${cy-my*.4} ${cx},${cy-my*.1}" fill="${hi}" opacity="0.65"/>
+          ${sp1}`;
+      }
+      default: return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#sg${id})"${glow}/>`;
+    }
+  }
+
+  // Halo accent stones
+  function haloAccents(cx, cy, mainR, id) {
+    const count = 12, hr = mainR + 13, ar = 4.5;
+    let out = '';
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2 - Math.PI / 2;
+      const ax = (cx + Math.cos(a) * hr).toFixed(1);
+      const ay = (cy + Math.sin(a) * hr).toFixed(1);
+      out += `<circle cx="${ax}" cy="${ay}" r="${ar}" fill="url(#mg${id})"/>`;
+      out += `<circle cx="${ax}" cy="${ay}" r="${ar*.38}" fill="white" opacity="0.55"/>`;
+    }
+    return out;
+  }
+
+  // Pavé band accents
+  function paveAccents(cx, cy, bandR, id) {
+    let out = '';
+    const positions = [
+      {a: Math.PI*0.55, side:'l'}, {a: Math.PI*0.65, side:'l'}, {a: Math.PI*0.75, side:'l'},
+      {a: Math.PI*0.85, side:'l'}, {a: Math.PI*0.95, side:'l'}, {a: Math.PI*1.05, side:'r'},
+      {a: Math.PI*1.15, side:'r'}, {a: Math.PI*1.25, side:'r'}, {a: Math.PI*1.35, side:'r'},
+      {a: Math.PI*1.45, side:'r'}
+    ];
+    for (const p of positions) {
+      const ax = (cx + Math.cos(p.a) * bandR).toFixed(1);
+      const ay = (cy + Math.sin(p.a) * bandR).toFixed(1);
+      out += `<circle cx="${ax}" cy="${ay}" r="3.8" fill="url(#mg${id})" opacity="0.85"/>`;
+      out += `<circle cx="${ax}" cy="${ay}" r="1.4" fill="white" opacity="0.5"/>`;
+    }
+    return out;
+  }
+
+  // Eternity band stones
+  function eternityStones(cx, cy, bandR, id) {
+    const sc = stoneColors[state.stone];
+    let out = '';
+    const count = 11;
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2 - Math.PI / 2;
+      const ax = (cx + Math.cos(a) * bandR).toFixed(1);
+      const ay = (cy + Math.sin(a) * bandR).toFixed(1);
+      out += `<circle cx="${ax}" cy="${ay}" r="7.5" fill="${sc.c}"/>`;
+      out += `<circle cx="${ax}" cy="${ay}" r="7.5" fill="none" stroke="${sc.b}" stroke-width="1" opacity="0.6"/>`;
+      out += `<circle cx="${ax}" cy="${ay}" r="3" fill="${sc.a}" opacity="0.55"/>`;
+    }
+    return out;
+  }
+
+  // Main ring renderer
+  function renderRingSVG() {
+    const id = Date.now() % 9999;
+    const W = 300, H = 380;
+    const cx = 150;
+    const bandCy = 255;
+    const bandR = 88;
+    const bandW = state.band === 'pave' ? 19 : state.band === 'twisted' ? 20 : 23;
+    const sizeMap = { small: 0.75, medium: 1, large: 1.32 };
+    const sz = sizeMap[state.size];
+    const sr = Math.round(34 * sz);
+    const stoneCy = 100;
+
+    // Prong positions
+    const pw = 8, ph = 14;
+    const po = sr + 5;
+    const prongs = state.style !== 'eternity' ? `
+      <rect x="${cx-po-3}" y="${stoneCy-sr-ph}" width="${pw}" height="${ph+8}" rx="3" fill="url(#mg${id})"/>
+      <rect x="${cx+po-pw+3}" y="${stoneCy-sr-ph}" width="${pw}" height="${ph+8}" rx="3" fill="url(#mg${id})"/>
+      <rect x="${cx-po-3}" y="${stoneCy+sr+3}" width="${pw}" height="${ph}" rx="3" fill="url(#mg${id})"/>
+      <rect x="${cx+po-pw+3}" y="${stoneCy+sr+3}" width="${pw}" height="${ph}" rx="3" fill="url(#mg${id})"/>` : '';
+
+    // Setting platform
+    const settingH = state.style === 'eternity' ? 0 : sr * 2 + ph * 2 + 20;
+    const settingY = stoneCy - sr - ph - 4;
+    const settingBlock = state.style !== 'eternity' ? `
+      <rect x="${cx - po - 4}" y="${settingY}" width="${(po+4)*2}" height="${settingH}" rx="4" fill="url(#mg${id})" opacity="0.55"/>` : '';
+
+    // Twisted band effect
+    const twistedLines = state.band === 'twisted' ? `
+      <circle cx="${cx}" cy="${bandCy}" r="${bandR}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4"
+        stroke-dasharray="22 10" stroke-dashoffset="0"/>` : '';
+
+    // Build SVG based on style
+    let stoneContent = '';
+    if (state.style === 'solitaire') {
+      stoneContent = stoneShape(cx, stoneCy, sr, id);
+    } else if (state.style === 'halo') {
+      stoneContent = haloAccents(cx, stoneCy, sr, id) + stoneShape(cx, stoneCy, sr, id);
+    } else if (state.style === 'three-stone') {
+      const sideR = Math.round(sr * 0.62);
+      const sideOffset = sr + sideR + 8;
+      const mc = metalColors[state.metal];
+      stoneContent = `
+        <rect x="${cx - sideOffset - sideR - 6}" y="${stoneCy - sideR - 8}" width="${(sideR+6)*2}" height="${sideR*2+16}" rx="3" fill="url(#mg${id})" opacity="0.5"/>
+        <rect x="${cx + sideOffset - sideR - 6}" y="${stoneCy - sideR - 8}" width="${(sideR+6)*2}" height="${sideR*2+16}" rx="3" fill="url(#mg${id})" opacity="0.5"/>
+        <rect x="${cx - sideOffset - sideR - 3}" y="${stoneCy - sideR - 12}" width="6" height="12" rx="2" fill="url(#mg${id})"/>
+        <rect x="${cx - sideOffset + sideR - 3}" y="${stoneCy - sideR - 12}" width="6" height="12" rx="2" fill="url(#mg${id})"/>
+        <rect x="${cx + sideOffset - sideR - 3}" y="${stoneCy - sideR - 12}" width="6" height="12" rx="2" fill="url(#mg${id})"/>
+        <rect x="${cx + sideOffset + sideR - 3}" y="${stoneCy - sideR - 12}" width="6" height="12" rx="2" fill="url(#mg${id})"/>
+        ${stoneShape(cx - sideOffset, stoneCy, sideR, id)}
+        ${stoneShape(cx + sideOffset, stoneCy, sideR, id)}
+        ${stoneShape(cx, stoneCy, sr, id)}`;
+    } else if (state.style === 'eternity') {
+      stoneContent = eternityStones(cx, bandCy, bandR, id);
+    }
+
+    const paveEl = state.band === 'pave' && state.style !== 'eternity' ? paveAccents(cx, bandCy, bandR, id) : '';
+
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <defs>${makeDefs(id)}</defs>
+      <!-- Ambient glow -->
+      <radialGradient id="ambg${id}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="${stoneColors[state.stone].b}" stop-opacity="0.15"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </radialGradient>
+      <ellipse cx="${cx}" cy="${bandCy}" rx="120" ry="100" fill="url(#ambg${id})"/>
+      <!-- Ring band -->
+      <circle cx="${cx}" cy="${bandCy}" r="${bandR}" fill="none" stroke="url(#shank${id})" stroke-width="${bandW}"/>
+      <!-- Twisted overlay -->
+      ${twistedLines}
+      <!-- Band highlight -->
+      <circle cx="${cx}" cy="${bandCy}" r="${bandR}" fill="none"
+        stroke="rgba(255,255,255,0.18)" stroke-width="3"
+        stroke-dasharray="130 450" stroke-dashoffset="-175"/>
+      <!-- Pavé accents -->
+      ${paveEl}
+      <!-- Setting block -->
+      ${settingBlock}
+      <!-- Prongs -->
+      ${prongs}
+      <!-- Stone -->
+      ${stoneContent}
+    </svg>`;
+  }
+
+  // ---- UPDATE UI ----
+  function updateAll() {
+    // SVG
+    document.getElementById('ring-svg-container').innerHTML = renderRingSVG();
+    // Price
+    document.getElementById('price-display').textContent = '$' + calcPrice().toLocaleString();
+    // Summary labels
+    document.getElementById('sum-style').textContent = labels.style[state.style];
+    document.getElementById('sum-stone').textContent = labels.stone[state.stone];
+    document.getElementById('sum-cut').textContent = labels.cut[state.cut];
+    document.getElementById('sum-size').textContent = labels.size[state.size];
+    document.getElementById('sum-metal').textContent = labels.metal[state.metal];
+    document.getElementById('sum-band').textContent = labels.band[state.band];
+    // Hide cut group for eternity
+    document.getElementById('cut-group').style.opacity = state.style === 'eternity' ? '0.4' : '1';
+  }
+
+  // ---- BUTTON CLICK HANDLER ----
+  document.querySelectorAll('.opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const group = btn.dataset.group;
+      const val = btn.dataset.val;
+      document.querySelectorAll(`[data-group="${group}"]`).forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      const keyMap = { style:'style', stone:'stone', cut:'cut', size:'size', metal:'metal', band:'band' };
+      state[keyMap[group]] = val;
+      updateAll();
+    });
+  });
+
+  // ---- WISHLIST ----
+  function loadWishlist() {
+    try { return JSON.parse(localStorage.getItem('anaWrightWishlist') || '[]'); } catch(e) { return []; }
+  }
+  function saveWishlistData(wl) {
+    localStorage.setItem('anaWrightWishlist', JSON.stringify(wl));
+  }
+
+  function renderWishlist() {
+    const wl = loadWishlist();
+    const grid = document.getElementById('wishlist-grid');
+    document.getElementById('wl-count').textContent = `${wl.length} design${wl.length !== 1 ? 's' : ''} saved`;
+    if (wl.length === 0) {
+      grid.innerHTML = '<p class="wishlist-empty">Your wishlist is empty. Save a design above to get started!</p>';
+      return;
+    }
+    grid.innerHTML = wl.map((d, i) => `
+      <div class="wl-card">
+        <p class="wl-card-name">${escapeHtml(d.name || 'Untitled Design')}</p>
+        <p class="wl-card-detail">
+          ${labels.style[d.style]} · ${labels.stone[d.stone]}<br>
+          ${labels.cut[d.cut]} Cut · ${labels.size[d.size]}<br>
+          ${labels.metal[d.metal]} · ${labels.band[d.band]} Band
+        </p>
+        <p class="wl-card-price">$${Number(d.price).toLocaleString()}</p>
+        <p class="wl-card-date">Saved ${d.date}</p>
+        <button class="btn-remove" onclick="removeFromWishlist(${i})">Remove</button>
+      </div>`).join('');
+  }
+
+  function saveToWishlist() {
+    const name = document.getElementById('design-name').value.trim() || 'Untitled Design';
+    const wl = loadWishlist();
+    wl.unshift({
+      name, ...state,
+      price: calcPrice(),
+      date: new Date().toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' })
+    });
+    saveWishlistData(wl);
+    renderWishlist();
+    showToast(`"${name}" saved to wishlist!`);
+    document.getElementById('wishlist').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function removeFromWishlist(idx) {
+    const wl = loadWishlist();
+    wl.splice(idx, 1);
+    saveWishlistData(wl);
+    renderWishlist();
+    showToast('Design removed from wishlist.');
+  }
+
+  function resetDesign() {
+    state.style = 'solitaire'; state.stone = 'sapphire'; state.cut = 'round';
+    state.size = 'medium'; state.metal = 'silver'; state.band = 'classic';
+    document.querySelectorAll('.opt-btn').forEach(btn => {
+      const group = btn.dataset.group;
+      const val = btn.dataset.val;
+      const defaults = { style:'solitaire', stone:'sapphire', cut:'round', size:'medium', metal:'silver', band:'classic' };
+      btn.classList.toggle('selected', defaults[group] === val);
+    });
+    document.getElementById('design-name').value = '';
+    updateAll();
+  }
+
+  // ---- TOAST ----
+  let toastTimer;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  // ---- UTILITY ----
+  function escapeHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // ---- INIT ----
+  updateAll();
+  renderWishlist();
+</script>
+</body>
+</html>

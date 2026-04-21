@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ana Wright | Ring Designer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --deep-navy: #0a1628;
+      --navy: #1a3255;
+      --sapphire: #1e5f9e;
+      --mid-blue: #2e7dc4;
+      --light-blue: #4a9fd4;
+      --aquamarine: #7ec8e3;
+      --silver: #b8c0cc;
+      --near-white: #f0f6fc;
+    }
+    body { font-family: 'Lato', sans-serif; background-color: var(--deep-navy); color: var(--near-white); }
+    h1,h2,h3,h4,h5 { font-family: 'Playfair Display', serif; }
+
+    /* NAVBAR */
+    .navbar {
+      background-color: rgba(10,22,40,0.96) !important;
+      border-bottom: 1px solid rgba(74,159,212,0.25);
+      backdrop-filter: blur(10px);
+      padding: 0.9rem 0;
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--aquamarine) !important;
+      letter-spacing: 0.04em;
+    }
+    .navbar-brand em { color: var(--silver); font-style: italic; }
+    .nav-link {
+      color: var(--silver) !important;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem !important;
+      transition: color 0.25s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--aquamarine) !important; }
+    .navbar-toggler { border-color: rgba(74,159,212,0.4); }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(126,200,227,0.8)' stroke-linecap='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* HERO */
+    .hero-section {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 260px 210px at 8% 25%, rgba(74,159,212,0.55) 0%, transparent 70%),
+        radial-gradient(ellipse 190px 150px at 88% 18%, rgba(126,200,227,0.45) 0%, transparent 70%),
+        radial-gradient(ellipse 130px 100px at 52% 42%, rgba(30,95,158,0.5) 0%, transparent 70%),
+        radial-gradient(ellipse 210px 160px at 22% 72%, rgba(46,125,196,0.5) 0%, transparent 70%),
+        radial-gradient(ellipse 150px 120px at 73% 68%, rgba(74,159,212,0.45) 0%, transparent 70%),
+        radial-gradient(ellipse 100px 75px at 42% 88%, rgba(126,200,227,0.35) 0%, transparent 70%),
+        radial-gradient(ellipse 175px 135px at 93% 82%, rgba(30,95,158,0.5) 0%, transparent 70%),
+        radial-gradient(ellipse 110px 85px at 62% 12%, rgba(74,159,212,0.4) 0%, transparent 70%),
+        radial-gradient(ellipse 140px 105px at 35% 55%, rgba(46,125,196,0.3) 0%, transparent 70%),
+        radial-gradient(ellipse 85px 65px at 78% 42%, rgba(126,200,227,0.3) 0%, transparent 70%),
+        linear-gradient(135deg, #050d1a 0%, #0a1628 30%, #0d2040 60%, #1a3255 85%, #0a1628 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle 2.5px at 15% 30%, rgba(255,255,255,0.85) 0%, transparent 100%),
+        radial-gradient(circle 1.5px at 75% 20%, rgba(255,255,255,0.65) 0%, transparent 100%),
+        radial-gradient(circle 2px at 40% 65%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(circle 1px at 88% 50%, rgba(255,255,255,0.55) 0%, transparent 100%),
+        radial-gradient(circle 2px at 25% 80%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(circle 1.5px at 60% 35%, rgba(255,255,255,0.75) 0%, transparent 100%),
+        radial-gradient(circle 1px at 93% 70%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(circle 2px at 10% 55%, rgba(255,255,255,0.45) 0%, transparent 100%),
+        radial-gradient(circle 1.5px at 50% 10%, rgba(255,255,255,0.65) 0%, transparent 100%),
+        radial-gradient(circle 1px at 30% 45%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(circle 2px at 68% 78%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(circle 1.5px at 83% 38%, rgba(255,255,255,0.55) 0%, transparent 100%);
+      pointer-events: none;
+    }
+    .hero-content { text-align: center; z-index: 1; padding: 2rem; }
+    .hero-ring-icon { width: 110px; height: 110px; margin: 0 auto 2rem; }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 8vw, 6rem);
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 0 40px rgba(74,159,212,0.8), 0 0 80px rgba(126,200,227,0.4);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+    .hero-subtitle {
+      font-size: clamp(0.8rem, 2.2vw, 1rem);
+      color: var(--aquamarine);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 300;
+      margin-bottom: 0.6rem;
+    }
+    .hero-divider {
+      width: 80px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--light-blue), var(--aquamarine), var(--light-blue), transparent);
+      margin: 1.4rem auto;
+    }
+    .hero-desc {
+      color: var(--silver);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin: 0 auto 2.4rem;
+      line-height: 1.75;
+    }
+
+    /* BUTTONS */
+    .btn-gem {
+      background: linear-gradient(135deg, var(--sapphire), var(--mid-blue));
+      border: 1px solid var(--light-blue);
+      color: #fff;
+      padding: 0.75rem 2rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-gem:hover {
+      background: linear-gradient(135deg, var(--mid-blue), var(--light-blue));
+      color: #fff;
+      box-shadow: 0 0 22px rgba(74,159,212,0.55);
+      transform: translateY(-2px);
+    }
+    .btn-gem-outline {
+      background: transparent;
+      border: 1px solid var(--aquamarine);
+      color: var(--aquamarine);
+      padding: 0.75rem 2rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-gem-outline:hover {
+      background: rgba(126,200,227,0.1);
+      color: var(--aquamarine);
+      box-shadow: 0 0 22px rgba(126,200,227,0.3);
+      transform: translateY(-2px);
+    }
+
+    /* SECTIONS */
+    .section-dark  { background-color: var(--deep-navy); padding: 6rem 0; }
+    .section-navy  { background-color: var(--navy);      padding: 6rem 0; }
+    .section-grad  { background: linear-gradient(180deg, var(--deep-navy) 0%, #0d1e35 100%); padding: 6rem 0; }
+    .sec-label { color: var(--aquamarine); font-size: 0.78rem; letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .sec-title { font-size: 2.2rem; color: #fff; margin-bottom: 0.5rem; }
+    .sec-divider       { width: 60px; height: 2px; background: linear-gradient(90deg, var(--sapphire), var(--aquamarine)); margin: 0 auto 3rem; }
+    .sec-divider-left  { width: 60px; height: 2px; background: linear-gradient(90deg, var(--sapphire), var(--aquamarine)); margin: 0 0 1.5rem; }
+
+    /* ABOUT */
+    .about-text { color: var(--silver); line-height: 1.8; font-size: 1.02rem; }
+    .stat-box {
+      text-align: center; padding: 1.4rem;
+      border: 1px solid rgba(74,159,212,0.2); border-radius: 4px;
+      background: rgba(30,95,158,0.1); transition: all 0.3s;
+    }
+    .stat-box:hover { border-color: rgba(74,159,212,0.5); background: rgba(30,95,158,0.22); }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--aquamarine); display: block; }
+    .stat-lbl { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--silver); }
+    .gem-badge {
+      display: inline-block;
+      background: rgba(30,95,158,0.3); border: 1px solid rgba(74,159,212,0.4);
+      color: var(--aquamarine); font-size: 0.72rem; letter-spacing: 0.1em;
+      padding: 0.28rem 0.75rem; border-radius: 2px; text-transform: uppercase;
+    }
+    .feat-icon {
+      width: 58px; height: 58px;
+      background: rgba(30,95,158,0.2); border: 1px solid rgba(74,159,212,0.3);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; color: var(--aquamarine); margin: 0 auto 1rem;
+    }
+
+    /* RING CARDS */
+    .ring-card {
+      background: rgba(26,50,85,0.5);
+      border: 1px solid rgba(74,159,212,0.2); border-radius: 4px;
+      overflow: hidden; transition: all 0.3s; height: 100%;
+    }
+    .ring-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(74,159,212,0.6);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 20px rgba(74,159,212,0.15);
+    }
+    .ring-visual {
+      height: 220px;
+      background: linear-gradient(135deg, var(--navy), var(--deep-navy));
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .ring-visual::before {
+      content: '';
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 190px; height: 190px;
+      background: radial-gradient(circle, rgba(74,159,212,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .ring-card-body { padding: 1.4rem; }
+    .ring-card-title { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.18rem; margin-bottom: 0.3rem; }
+    .ring-card-stone { color: var(--aquamarine); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.7rem; }
+    .ring-card-desc { color: var(--silver); font-size: 0.88rem; line-height: 1.6; margin: 0; }
+
+    /* FOOTER */
+    footer {
+      background: #050d1a;
+      border-top: 1px solid rgba(74,159,212,0.18);
+      padding: 3rem 0 2rem;
+    }
+    .footer-brand { font-family: 'Playfair Display', serif; color: var(--aquamarine); font-size: 1.25rem; margin-bottom: 0.4rem; }
+    .footer-text  { color: rgba(184,192,204,0.7); font-size: 0.84rem; margin-bottom: 0.25rem; }
+    .social-icon  { color: var(--silver); font-size: 1.25rem; margin: 0 0.45rem; transition: color 0.25s; text-decoration: none; }
+    .social-icon:hover { color: var(--aquamarine); }
+    .ftr-link { color: rgba(184,192,204,0.7); text-decoration: none; font-size: 0.84rem; display: block; padding: 0.2rem 0; transition: color 0.25s; }
+    .ftr-link:hover { color: var(--aquamarine); }
+    .ftr-head { color: var(--silver); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.9rem; }
+    .footer-bottom {
+      border-top: 1px solid rgba(74,159,212,0.1);
+      margin-top: 2rem; padding-top: 1.4rem;
+    }
+    .back-to-top {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      color: var(--aquamarine); text-decoration: none;
+      font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid rgba(126,200,227,0.3); border-radius: 2px;
+      transition: all 0.25s;
+    }
+    .back-to-top:hover { color: var(--aquamarine); background: rgba(126,200,227,0.08); }
+
+    /* SCROLL ARROW */
+    .scroll-down {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      color: rgba(126,200,227,0.5); font-size: 1.4rem;
+      animation: bob 2s ease-in-out infinite; text-decoration: none;
+    }
+    @keyframes bob {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+    @media(max-width:768px) {
+      .section-dark,.section-navy,.section-grad { padding: 4rem 0; }
+    }
+  </style>
+</head>
+<body id="top">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <svg width="20" height="20" viewBox="0 0 40 40" style="vertical-align:-3px;margin-right:8px">
+        <circle cx="20" cy="28" r="13" fill="none" stroke="#7ec8e3" stroke-width="4"/>
+        <polygon points="20,5 30,15 20,21 10,15" fill="#4a9fd4" opacity="0.9"/>
+        <polygon points="20,5 30,15 20,11" fill="#7ec8e3" opacity="0.65"/>
+      </svg>
+      Ana <em>Wright</em>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="resume.html">Résumé</a></li>
+        <li class="nav-item"><a class="nav-link" href="scratch.html">The Craft</a></li>
+        <li class="nav-item"><a class="nav-link" href="app.html">Ring App</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="hero-content">
+    <div class="hero-ring-icon">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="hStone" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#c0eaf8"/>
+            <stop offset="40%" stop-color="#4a9fd4"/>
+            <stop offset="100%" stop-color="#1a3255"/>
+          </radialGradient>
+          <radialGradient id="hMetal" cx="30%" cy="25%" r="70%">
+            <stop offset="0%" stop-color="#e8f2fc"/>
+            <stop offset="55%" stop-color="#b8c0cc"/>
+            <stop offset="100%" stop-color="#5a6270"/>
+          </radialGradient>
+        </defs>
+        <circle cx="60" cy="78" r="38" fill="none" stroke="url(#hMetal)" stroke-width="10"/>
+        <rect x="44" y="22" width="32" height="36" rx="3" fill="url(#hMetal)"/>
+        <rect x="42" y="19" width="7" height="13" rx="2" fill="url(#hMetal)"/>
+        <rect x="71" y="19" width="7" height="13" rx="2" fill="url(#hMetal)"/>
+        <rect x="42" y="46" width="7" height="13" rx="2" fill="url(#hMetal)"/>
+        <rect x="71" y="46" width="7" height="13" rx="2" fill="url(#hMetal)"/>
+        <circle cx="60" cy="40" r="22" fill="url(#hStone)"/>
+        <polygon points="60,18 82,32 60,44 38,32" fill="#7ec8e3" opacity="0.38"/>
+        <circle cx="50" cy="30" r="4" fill="white" opacity="0.55"/>
+        <circle cx="70" cy="24" r="2.5" fill="white" opacity="0.7"/>
+      </svg>
+    </div>
+    <p class="hero-subtitle">Ring Designer &amp; Jewelry Artist</p>
+    <h1 class="hero-title">Ana Wright</h1>
+    <div class="hero-divider"></div>
+    <p style="font-family:'Playfair Display',serif;font-style:italic;color:rgba(126,200,227,0.85);font-size:1.1rem;margin-bottom:1.8rem;">
+      "Where light meets metal, beauty is born."
+    </p>
+    <p class="hero-desc">
+      Crafting bespoke gemstone rings where artistry meets precision. Each design tells a story in sterling silver, sapphire, and stone.
+    </p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="#about" class="btn-gem">View Designs</a>
+      <a href="app.html" class="btn-gem-outline">Design a Ring</a>
+    </div>
+  </div>
+  <a href="#about" class="scroll-down"><i class="bi bi-chevron-down"></i></a>
+</section>
+
+<!-- ABOUT -->
+<section class="section-dark" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <p class="sec-label">About Me</p>
+        <h2 class="sec-title">Passion for the Art<br>of Ring Design</h2>
+        <div class="sec-divider-left"></div>
+        <p class="about-text">
+          My journey into ring design began with a fascination for how light interacts with faceted gemstones — the way a sapphire captures the deep blue of the ocean, or how aquamarine seems to glow with its own inner fire.
+        </p>
+        <p class="about-text mt-3">
+          I specialize in silver-mounted gemstone rings, blending classical setting techniques with contemporary aesthetics. Every piece I craft is an heirloom in the making — designed to be worn, loved, and passed on.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <span class="gem-badge">Sapphire Settings</span>
+          <span class="gem-badge">Sterling Silver</span>
+          <span class="gem-badge">Custom Design</span>
+          <span class="gem-badge">Gemology</span>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-4"><div class="stat-box"><span class="stat-num">50+</span><span class="stat-lbl">Designs</span></div></div>
+          <div class="col-4"><div class="stat-box"><span class="stat-num">12</span><span class="stat-lbl">Stone Types</span></div></div>
+          <div class="col-4"><div class="stat-box"><span class="stat-num">3+</span><span class="stat-lbl">Years Exp.</span></div></div>
+        </div>
+        <div class="row g-3 mt-1">
+          <div class="col-md-4 text-center">
+            <div class="feat-icon"><i class="bi bi-gem"></i></div>
+            <p style="color:#fff;font-size:0.88rem;font-family:'Playfair Display',serif;margin-bottom:0.3rem;">Precious Stones</p>
+            <p style="color:var(--silver);font-size:0.8rem;">Ethically sourced gems selected for brilliance</p>
+          </div>
+          <div class="col-md-4 text-center">
+            <div class="feat-icon"><i class="bi bi-award"></i></div>
+            <p style="color:#fff;font-size:0.88rem;font-family:'Playfair Display',serif;margin-bottom:0.3rem;">Artisan Craft</p>
+            <p style="color:var(--silver);font-size:0.8rem;">Hand-finished settings with precision metalwork</p>
+          </div>
+          <div class="col-md-4 text-center">
+            <div class="feat-icon"><i class="bi bi-palette"></i></div>
+            <p style="color:#fff;font-size:0.88rem;font-family:'Playfair Display',serif;margin-bottom:0.3rem;">Custom Vision</p>
+            <p style="color:var(--silver);font-size:0.8rem;">Each piece tailored to your story and style</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED DESIGNS -->
+<section class="section-navy">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="sec-label">Featured Collection</p>
+      <h2 class="sec-title">Signature Ring Designs</h2>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="row g-4">
+
+      <!-- Solitaire -->
+      <div class="col-md-4">
+        <div class="ring-card">
+          <div class="ring-visual">
+            <svg viewBox="0 0 200 200" width="155" height="155">
+              <defs>
+                <radialGradient id="s1st" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#a0d8f0"/>
+                  <stop offset="45%" stop-color="#1e5f9e"/>
+                  <stop offset="100%" stop-color="#0a1628"/>
+                </radialGradient>
+                <radialGradient id="s1mt" cx="30%" cy="25%" r="70%">
+                  <stop offset="0%" stop-color="#e8f2fc"/>
+                  <stop offset="55%" stop-color="#b8c0cc"/>
+                  <stop offset="100%" stop-color="#5a6270"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="132" r="60" fill="none" stroke="url(#s1mt)" stroke-width="16"/>
+              <rect x="76" y="38" width="48" height="56" rx="4" fill="url(#s1mt)"/>
+              <rect x="73" y="35" width="9" height="18" rx="3" fill="url(#s1mt)"/>
+              <rect x="118" y="35" width="9" height="18" rx="3" fill="url(#s1mt)"/>
+              <rect x="73" y="73" width="9" height="18" rx="3" fill="url(#s1mt)"/>
+              <rect x="118" y="73" width="9" height="18" rx="3" fill="url(#s1mt)"/>
+              <circle cx="100" cy="60" r="28" fill="url(#s1st)"/>
+              <polygon points="100,32 128,50 100,66 72,50" fill="#7ec8e3" opacity="0.32"/>
+              <circle cx="88" cy="47" r="5" fill="white" opacity="0.55"/>
+              <circle cx="112" cy="40" r="3" fill="white" opacity="0.7"/>
+            </svg>
+          </div>
+          <div class="ring-card-body">
+            <h3 class="ring-card-title">Celestial Solitaire</h3>
+            <p class="ring-card-stone"><i class="bi bi-gem me-1"></i>Deep Blue Sapphire · Sterling Silver</p>
+            <p class="ring-card-desc">A classic round-cut sapphire set in a four-prong sterling silver setting. Timeless elegance in every facet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Halo -->
+      <div class="col-md-4">
+        <div class="ring-card">
+          <div class="ring-visual">
+            <svg viewBox="0 0 200 200" width="155" height="155">
+              <defs>
+                <radialGradient id="s2st" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#d0f0ff"/>
+                  <stop offset="45%" stop-color="#7ec8e3"/>
+                  <stop offset="100%" stop-color="#2e7dc4"/>
+                </radialGradient>
+                <radialGradient id="s2mt" cx="30%" cy="25%" r="70%">
+                  <stop offset="0%" stop-color="#f5f2ea"/>
+                  <stop offset="55%" stop-color="#c8c4b4"/>
+                  <stop offset="100%" stop-color="#7a7060"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="132" r="58" fill="none" stroke="url(#s2mt)" stroke-width="16"/>
+              <rect x="79" y="40" width="42" height="52" rx="4" fill="url(#s2mt)"/>
+              <circle cx="100" cy="60" r="36" fill="none" stroke="url(#s2mt)" stroke-width="5"/>
+              <circle cx="100" cy="60" r="22" fill="url(#s2st)"/>
+              <circle cx="100" cy="24" r="4.5" fill="#b8c0cc" opacity="0.9"/>
+              <circle cx="122" cy="30" r="4" fill="#b8c0cc" opacity="0.9"/>
+              <circle cx="134" cy="52" r="4" fill="#b8c0cc" opacity="0.9"/>
+              <circle cx="122" cy="74" r="4" fill="#b8c0cc" opacity="0.9"/>
+              <circle cx="78" cy="74" r="4" fill="#b8c0cc" opacity="0.9"/>
+              <circle cx="66" cy="52" r="4" fill="#b8c0cc" opacity="0.9"/>
+              <circle cx="78" cy="30" r="4" fill="#b8c0cc" opacity="0.9"/>
+              <polygon points="100,38 120,52 100,66 80,52" fill="#c0eaf5" opacity="0.32"/>
+              <circle cx="91" cy="50" r="4.5" fill="white" opacity="0.45"/>
+            </svg>
+          </div>
+          <div class="ring-card-body">
+            <h3 class="ring-card-title">Aurora Halo</h3>
+            <p class="ring-card-stone"><i class="bi bi-gem me-1"></i>Aquamarine · Diamond Halo · White Gold</p>
+            <p class="ring-card-desc">A luminous aquamarine center stone encircled by a brilliant diamond halo. Light captured in silver and sea.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Three-Stone -->
+      <div class="col-md-4">
+        <div class="ring-card">
+          <div class="ring-visual">
+            <svg viewBox="0 0 200 200" width="155" height="155">
+              <defs>
+                <radialGradient id="s3ct" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#8ac8e8"/>
+                  <stop offset="45%" stop-color="#2e7dc4"/>
+                  <stop offset="100%" stop-color="#0d2040"/>
+                </radialGradient>
+                <radialGradient id="s3sd" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#d0e8f8"/>
+                  <stop offset="55%" stop-color="#7ab8d8"/>
+                  <stop offset="100%" stop-color="#2e7dc4"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="133" r="58" fill="none" stroke="url(#s2mt)" stroke-width="15"/>
+              <rect x="78" y="42" width="44" height="52" rx="3" fill="url(#s2mt)"/>
+              <rect x="48" y="53" width="30" height="38" rx="3" fill="url(#s2mt)"/>
+              <rect x="122" y="53" width="30" height="38" rx="3" fill="url(#s2mt)"/>
+              <ellipse cx="100" cy="61" rx="22" ry="25" fill="url(#s3ct)"/>
+              <circle cx="63" cy="69" r="14" fill="url(#s3sd)"/>
+              <circle cx="137" cy="69" r="14" fill="url(#s3sd)"/>
+              <polygon points="100,36 120,50 100,64 80,50" fill="#8ac8e8" opacity="0.32"/>
+              <circle cx="90" cy="49" r="4" fill="white" opacity="0.5"/>
+              <circle cx="57" cy="62" r="3" fill="white" opacity="0.4"/>
+              <circle cx="130" cy="62" r="3" fill="white" opacity="0.4"/>
+            </svg>
+          </div>
+          <div class="ring-card-body">
+            <h3 class="ring-card-title">Trinity Arc</h3>
+            <p class="ring-card-stone"><i class="bi bi-gem me-1"></i>Blue Topaz Trio · Platinum Setting</p>
+            <p class="ring-card-desc">Three stones representing past, present, and future. A center oval flanked by matching round companions.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="text-center mt-5">
+      <a href="app.html" class="btn-gem">Design Your Own Ring</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-grad">
+  <div class="container text-center">
+    <p class="sec-label">Interactive Experience</p>
+    <h2 class="sec-title">Design Your Own Ring</h2>
+    <div class="sec-divider"></div>
+    <p style="color:var(--silver);max-width:500px;margin:0 auto 2rem;line-height:1.75;">
+      Use our interactive ring designer to customize your perfect piece — choose your stone, setting style, and metal to visualize your dream ring.
+    </p>
+    <a href="app.html" class="btn-gem">Launch Ring Designer</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <p class="footer-brand">Ana Wright</p>
+        <p class="footer-text">Ring Designer &amp; Jewelry Artist</p>
+        <p class="footer-text">Crafting bespoke gemstone rings in silver and stone.</p>
+        <div class="mt-3">
+          <a href="#" class="social-icon" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="social-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+          <a href="#" class="social-icon" aria-label="GitHub"><i class="bi bi-github"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 offset-lg-1">
+        <p class="ftr-head">Navigation</p>
+        <a href="index.html" class="ftr-link">Home</a>
+        <a href="resume.html" class="ftr-link">Résumé</a>
+        <a href="scratch.html" class="ftr-link">The Craft</a>
+        <a href="app.html" class="ftr-link">Ring App</a>
+      </div>
+      <div class="col-lg-3">
+        <p class="ftr-head">Specialties</p>
+        <p class="footer-text">Solitaire Settings</p>
+        <p class="footer-text">Halo Designs</p>
+        <p class="footer-text">Three-Stone Rings</p>
+        <p class="footer-text">Custom Eternity Bands</p>
+      </div>
+      <div class="col-lg-2">
+        <p class="ftr-head">Stones</p>
+        <p class="footer-text">Blue Sapphire</p>
+        <p class="footer-text">Aquamarine</p>
+        <p class="footer-text">Blue Topaz</p>
+        <p class="footer-text">London Blue Topaz</p>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <p class="footer-text mb-0">&copy; 2025 Ana Wright. All rights reserved.</p>
+      <a href="#top" class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+        <i class="bi bi-arrow-up"></i> Back to Top
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
